@@ -9,7 +9,7 @@ Check items off as they are completed. Keep this honest: it should always match 
 
 ## Phase 2: Structured output and validation
 - [x] Prompt requests the defined JSON structure
-- [ ] Response is parsed and validated
+- [x] Response is parsed and validated
 - [ ] Malformed output is handled
 - [x] Input validation added
 
