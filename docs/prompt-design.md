@@ -56,7 +56,8 @@ Record one row per change. This is the evidence of your prompt engineering work.
 
 | Version | Problem observed | Change made | Result |
 |---|---|---|---|
-| v1 | Initial draft | n/a | Run 1 (login requirement): pure JSON, all fields present. No Boundary cases. Invented "email is verified" precondition. TC003 wrongly treats special characters as invalid. || v2 | `[e.g. JSON wrapped in markdown fences]` | `[e.g. stronger "JSON only" instruction + cleanup step]` | `[e.g. fixed in 5/5 runs]` |
+| v1 | Initial draft | n/a | 3 runs on the login requirement: 3/3 pure JSON and schema-valid, no fences. Boundary cases in only 1/3 runs. Invented or wrong content in 3/3 runs (e.g. "email is verified", a "password too long" error, an 11-character password used as the "exactly 8" example). |
+| v2 | `[e.g. JSON wrapped in markdown fences]` | `[e.g. stronger "JSON only" instruction + cleanup step]` | `[e.g. fixed in 5/5 runs]` |
 | v3 | `[e.g. missing Boundary cases]` | `[e.g. explicit instruction to test limits]` | `[result]` |
 
 ## Techniques to Try
@@ -71,4 +72,6 @@ Test each one and record the effect in the log above.
 
 ## Observations
 
-`[Add short notes as you learn things, e.g. how the 3B model handles long requirements, or whether it repeats test cases.]`
+- With the v1 prompt, qwen2.5:3b returned clean JSON in every run so far, so fence cleanup and retry are defensive and have not been needed in live runs.
+- The weak points are content, not structure: missing Boundary cases, invented preconditions, and wrong example values.
+- Planned for v2: explicit boundary instructions (test the exact limit, one below it and one above it) and a stricter rule against inventing rules not in the requirement.

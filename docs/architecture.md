@@ -76,7 +76,7 @@ Keeps the project dependency-free and simple to run. Switching to `requests` or 
 | Ollama not running | Catch the connection error and tell the user to start Ollama |
 | Model not downloaded | Report that the model is missing and show the `ollama pull` command |
 | Request timeout | Fail with a timeout message |
-| Response is not valid JSON | `[Describe: strip markdown fences, retry once, then fail]` |
+| Response is not valid JSON | Strip markdown fences and surrounding text, retry once by sending the model its reply plus the errors, then fail and show the raw output |
 | JSON is valid but fields are missing | Validate required fields and report which are missing |
 
 ## Known Limitations
