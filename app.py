@@ -1,11 +1,14 @@
 import json
+import sys
 import urllib.request
+from typing import Optional
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
 MODEL = "qwen2.5:3b"
 TIMEOUT_SECONDS = 120
+MIN_REQUIREMENT_LENGTH = 10
 
-# Temporary prompt for Phase 1. It is replaced by the real prompt in Step 2.2.
+# Temporary prompt. It is replaced by the real prompt in Step 2.2.
 SYSTEM_PROMPT = (
     "You are a senior QA engineer. "
     "Write software test cases for the requirement provided by the user."
@@ -15,6 +18,18 @@ SYSTEM_PROMPT = (
 def get_requirement() -> str:
     """Ask the user for a software requirement and return it."""
     return input("Enter requirement: ").strip()
+
+
+def validate_requirement(requirement: str) -> Optional[str]:
+    """Return an error message if the requirement is unusable, else None."""
+    if not requirement:
+        return "Requirement cannot be empty."
+    if len(requirement) < MIN_REQUIREMENT_LENGTH:
+        return (
+            f"Requirement is too short ({len(requirement)} characters). "
+            f"Please write at least {MIN_REQUIREMENT_LENGTH} characters."
+        )
+    return None
 
 
 def call_ollama(requirement: str) -> str:
@@ -43,7 +58,13 @@ def call_ollama(requirement: str) -> str:
 
 def main() -> None:
     requirement = get_requirement()
-    print("\nGenerating... (this can take a while on a laptop)\n")
+
+    error = validate_requirement(requirement)
+    if error:
+        print(f"Error: {error}")
+        sys.exit(1)
+
+    print("\nGenerating...\n")
     result = call_ollama(requirement)
     print(result)
 
