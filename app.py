@@ -1,12 +1,14 @@
 import json
+import re
 import sys
 import urllib.request
-from typing import Any, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
 MODEL = "qwen2.5:3b"
 TIMEOUT_SECONDS = 120
 MIN_REQUIREMENT_LENGTH = 10
+MAX_RETRIES = 1
 
 ALLOWED_CATEGORIES = ("Positive", "Negative", "Boundary")
 ALLOWED_PRIORITIES = ("Low", "Medium", "High")
@@ -65,14 +67,19 @@ def validate_requirement(requirement: str) -> Optional[str]:
     return None
 
 
-def call_ollama(requirement: str) -> str:
-    """Send the requirement to Ollama and return the model's raw text reply."""
+def build_messages(requirement: str) -> List[Dict[str, str]]:
+    """Build the chat messages (system prompt + user requirement)."""
+    return [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": f"Requirement:\n{requirement}"},
+    ]
+
+
+def call_ollama(messages: List[Dict[str, str]]) -> str:
+    """Send chat messages to Ollama and return the model's raw text reply."""
     payload = {
         "model": MODEL,
-        "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": f"Requirement:\n{requirement}"},
-        ],
+        "messages": messages,
         "stream": False,
     }
 
@@ -89,10 +96,29 @@ def call_ollama(requirement: str) -> str:
     return body["message"]["content"]
 
 
+def clean_response(raw: str) -> str:
+    """Remove markdown fences and any text around the JSON object."""
+    text = raw.strip()
+
+    # Whole reply wrapped in a fence, with or without a "json" label.
+    fenced = re.match(r"^```(?:json)?\s*(.*?)\s*```$", text, re.DOTALL | re.IGNORECASE)
+    if fenced:
+        text = fenced.group(1).strip()
+
+    # Fallback: keep only the part from the first "{" to the last "}".
+    if not text.startswith("{"):
+        start = text.find("{")
+        end = text.rfind("}")
+        if start != -1 and end > start:
+            text = text[start : end + 1]
+
+    return text
+
+
 def parse_response(raw: str) -> Tuple[Optional[Any], Optional[str]]:
-    """Parse the raw model reply as JSON. Return (data, error_message)."""
+    """Clean and parse the raw model reply as JSON. Return (data, error_message)."""
     try:
-        return json.loads(raw), None
+        return json.loads(clean_response(raw)), None
     except json.JSONDecodeError as exc:
         return None, f"Response is not valid JSON ({exc})."
 
@@ -167,6 +193,19 @@ def validate_response(data: Any) -> List[str]:
     return errors
 
 
+def check_response(raw: str) -> Tuple[Optional[dict], List[str]]:
+    """Parse and validate a raw reply. Return (data, errors); data is None on failure."""
+    data, parse_error = parse_response(raw)
+    if parse_error:
+        return None, [parse_error]
+
+    errors = validate_response(data)
+    if errors:
+        return None, errors
+
+    return data, []
+
+
 def find_warnings(data: dict) -> List[str]:
     """Return non-fatal quality warnings for structurally valid data."""
     warnings: List[str] = []
@@ -175,6 +214,40 @@ def find_warnings(data: dict) -> List[str]:
         if category not in present:
             warnings.append(f"No '{category}' test cases were generated.")
     return warnings
+
+
+def generate_test_cases(requirement: str) -> Tuple[Optional[dict], List[str], str]:
+    """Call the model, retrying with the validation errors if the reply is invalid.
+
+    Returns (data, errors, last_raw_reply). data is None if every attempt failed.
+    """
+    messages = build_messages(requirement)
+    raw = ""
+    errors: List[str] = []
+
+    for attempt in range(MAX_RETRIES + 1):
+        if attempt > 0:
+            print(f"Response was invalid. Retrying ({attempt}/{MAX_RETRIES})...\n")
+            problems = "\n".join(f"- {message}" for message in errors)
+            messages = messages + [
+                {"role": "assistant", "content": raw},
+                {
+                    "role": "user",
+                    "content": (
+                        "Your previous reply was rejected for these reasons:\n"
+                        f"{problems}\n\n"
+                        "Return the corrected JSON only, using exactly the required "
+                        "structure. No explanations or markdown."
+                    ),
+                },
+            ]
+
+        raw = call_ollama(messages)
+        data, errors = check_response(raw)
+        if data is not None:
+            return data, [], raw
+
+    return None, errors, raw
 
 
 def main() -> None:
@@ -186,21 +259,13 @@ def main() -> None:
         sys.exit(1)
 
     print("\nGenerating...\n")
-    raw = call_ollama(requirement)
+    data, errors, raw = generate_test_cases(requirement)
 
-    data, parse_error = parse_response(raw)
-    if parse_error:
-        print(f"Error: {parse_error}")
-        print("\n--- Raw model output ---")
-        print(raw)
-        sys.exit(1)
-
-    errors = validate_response(data)
-    if errors:
-        print("Error: the response does not match the expected structure:")
+    if data is None:
+        print("Error: could not get a valid response from the model:")
         for message in errors:
             print(f"  - {message}")
-        print("\n--- Raw model output ---")
+        print("\n--- Last raw model output ---")
         print(raw)
         sys.exit(1)
 
