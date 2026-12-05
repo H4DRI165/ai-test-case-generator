@@ -8,11 +8,32 @@ MODEL = "qwen2.5:3b"
 TIMEOUT_SECONDS = 120
 MIN_REQUIREMENT_LENGTH = 10
 
-# Temporary prompt. It is replaced by the real prompt in Step 2.2.
-SYSTEM_PROMPT = (
-    "You are a senior QA engineer. "
-    "Write software test cases for the requirement provided by the user."
-)
+# Prompt v1. Keep this in sync with docs/prompt-design.md.
+SYSTEM_PROMPT = """You are a senior QA engineer. Generate software test cases from the requirement provided by the user.
+
+Rules:
+- Cover Positive, Negative, and Boundary scenarios where the requirement supports them.
+- Base test cases only on the stated requirement. Do not invent features.
+- If the requirement is ambiguous or incomplete, list your assumptions in the "assumptions" field.
+- Use "High", "Medium", or "Low" for priority.
+- Each test case must be specific and executable by a manual tester.
+- Return ONLY valid JSON. Do not include explanations or markdown.
+
+Use exactly this structure:
+{
+  "assumptions": ["string"],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive | Negative | Boundary",
+      "scenario": "string",
+      "preconditions": "string",
+      "steps": ["string"],
+      "expected_result": "string",
+      "priority": "High | Medium | Low"
+    }
+  ]
+}"""
 
 
 def get_requirement() -> str:
