@@ -216,6 +216,43 @@ def find_warnings(data: dict) -> List[str]:
     return warnings
 
 
+def format_test_cases(data: dict) -> str:
+    """Render validated test case data as readable text."""
+    divider = "=" * 60
+    lines: List[str] = []
+
+    assumptions = data["assumptions"]
+    if assumptions:
+        lines.append("Assumptions:")
+        for item in assumptions:
+            lines.append(f"  - {item}")
+        lines.append("")
+
+    counts = {category: 0 for category in ALLOWED_CATEGORIES}
+    for case in data["test_cases"]:
+        counts[case["category"]] += 1
+    summary = ", ".join(f"{count} {name}" for name, count in counts.items())
+    lines.append(f"Test cases ({len(data['test_cases'])}): {summary}")
+    lines.append("")
+
+    for case in data["test_cases"]:
+        lines.append(divider)
+        lines.append(
+            f"{case['test_case_id']} | {case['category']} | "
+            f"Priority: {case['priority']}"
+        )
+        lines.append(divider)
+        lines.append(f"Scenario:      {case['scenario']}")
+        lines.append(f"Preconditions: {case['preconditions']}")
+        lines.append("Steps:")
+        for number, step in enumerate(case["steps"], start=1):
+            lines.append(f"  {number}. {step}")
+        lines.append(f"Expected:      {case['expected_result']}")
+        lines.append("")
+
+    return "\n".join(lines)
+
+
 def generate_test_cases(requirement: str) -> Tuple[Optional[dict], List[str], str]:
     """Call the model, retrying with the validation errors if the reply is invalid.
 
@@ -269,7 +306,10 @@ def main() -> None:
         print(raw)
         sys.exit(1)
 
-    print(json.dumps(data, indent=2))
+    if "--json" in sys.argv:
+        print(json.dumps(data, indent=2))
+    else:
+        print(format_test_cases(data))
 
     for message in find_warnings(data):
         print(f"\nWarning: {message}")
