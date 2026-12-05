@@ -56,8 +56,7 @@ Record one row per change. This is the evidence of your prompt engineering work.
 
 | Version | Problem observed | Change made | Result |
 |---|---|---|---|
-| v1 | Initial draft | n/a | `[e.g. 3 of 5 runs returned pure JSON, 2 wrapped in fences. Boundary cases present in 4 of 5.]` |
-| v2 | `[e.g. JSON wrapped in markdown fences]` | `[e.g. stronger "JSON only" instruction + cleanup step]` | `[e.g. fixed in 5/5 runs]` |
+| v1 | Initial draft | n/a | Run 1 (login requirement): pure JSON, all fields present. No Boundary cases. Invented "email is verified" precondition. TC003 wrongly treats special characters as invalid. || v2 | `[e.g. JSON wrapped in markdown fences]` | `[e.g. stronger "JSON only" instruction + cleanup step]` | `[e.g. fixed in 5/5 runs]` |
 | v3 | `[e.g. missing Boundary cases]` | `[e.g. explicit instruction to test limits]` | `[result]` |
 
 ## Techniques to Try
