@@ -60,7 +60,7 @@ Trade-off: a 3B model is less reliable than larger models, so output validation 
 
 ### Ollama endpoint and structured output
 
-- Endpoint: `[/api/chat or /api/generate: confirm which you use]`
+- Endpoint: `/api/chat` (`http://localhost:11434/api/chat`)
 - Streaming: disabled (`"stream": false`) to receive one complete response.
 - Structured output: Ollama's `format` parameter accepts `"json"` or a JSON schema. Passing a schema constrains the model's output to the expected structure, which is more reliable than relying on prompt wording alone. `[Confirm which option you implement.]`
 

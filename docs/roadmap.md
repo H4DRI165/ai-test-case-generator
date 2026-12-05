@@ -3,9 +3,9 @@
 Check items off as they are completed. Keep this honest: it should always match the real state of the repository.
 
 ## Phase 1: Basic generation
-- [ ] CLI accepts a requirement
-- [ ] Application calls Ollama and receives a response
-- [ ] Response is printed
+- [x] CLI accepts a requirement
+- [x] Application calls Ollama and receives a response
+- [x] Response is printed
 
 ## Phase 2: Structured output and validation
 - [ ] Prompt requests the defined JSON structure

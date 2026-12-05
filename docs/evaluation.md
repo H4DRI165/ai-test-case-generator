@@ -9,7 +9,7 @@ This document measures how well the generator works. Fill it in after the MVP ru
 3. Record the metrics below.
 4. Review the generated test cases manually and note issues.
 
-**Environment:** `[CPU, RAM, GPU or none, OS]`, Ollama `[version]`, model `qwen2.5:3b`, prompt version `[vX]`
+**Environment:** `[CPU model]`, 32 GB DDR5-5600 RAM, NVIDIA GeForce RTX 4060 Laptop GPU (8 GB VRAM), Windows `[10/11]`, Ollama `[version]`, model `qwen2.5:3b`, prompt version `[vX]`
 
 ## Sample Requirements
 
