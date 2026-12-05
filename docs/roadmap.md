@@ -8,10 +8,10 @@ Check items off as they are completed. Keep this honest: it should always match 
 - [x] Response is printed
 
 ## Phase 2: Structured output and validation
-- [ ] Prompt requests the defined JSON structure
-- [ ] Response is parsed and validated
-- [ ] Malformed output is handled
-- [ ] Input validation added
+- [x] Prompt requests the defined JSON structure
+- [x] Response is parsed and validated
+- [x] Malformed output is handled
+- [x] Input validation added
 
 ## Phase 3: Export
 - [ ] Export test cases to JSON

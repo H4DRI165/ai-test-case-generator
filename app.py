@@ -1,15 +1,53 @@
 import json
+import re
+import sys
 import urllib.request
+from typing import Any, Dict, List, Optional, Tuple
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
 MODEL = "qwen2.5:3b"
 TIMEOUT_SECONDS = 120
+MIN_REQUIREMENT_LENGTH = 10
+MAX_RETRIES = 1
 
-# Temporary prompt for Phase 1. It is replaced by the real prompt in Step 2.2.
-SYSTEM_PROMPT = (
-    "You are a senior QA engineer. "
-    "Write software test cases for the requirement provided by the user."
+ALLOWED_CATEGORIES = ("Positive", "Negative", "Boundary")
+ALLOWED_PRIORITIES = ("Low", "Medium", "High")
+REQUIRED_TEST_CASE_FIELDS = (
+    "test_case_id",
+    "category",
+    "scenario",
+    "preconditions",
+    "steps",
+    "expected_result",
+    "priority",
 )
+
+# Prompt v1. Keep this in sync with docs/prompt-design.md.
+SYSTEM_PROMPT = """You are a senior QA engineer. Generate software test cases from the requirement provided by the user.
+
+Rules:
+- Cover Positive, Negative, and Boundary scenarios where the requirement supports them.
+- Base test cases only on the stated requirement. Do not invent features.
+- If the requirement is ambiguous or incomplete, list your assumptions in the "assumptions" field.
+- Use "High", "Medium", or "Low" for priority.
+- Each test case must be specific and executable by a manual tester.
+- Return ONLY valid JSON. Do not include explanations or markdown.
+
+Use exactly this structure:
+{
+  "assumptions": ["string"],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive | Negative | Boundary",
+      "scenario": "string",
+      "preconditions": "string",
+      "steps": ["string"],
+      "expected_result": "string",
+      "priority": "High | Medium | Low"
+    }
+  ]
+}"""
 
 
 def get_requirement() -> str:
@@ -17,14 +55,31 @@ def get_requirement() -> str:
     return input("Enter requirement: ").strip()
 
 
-def call_ollama(requirement: str) -> str:
-    """Send the requirement to Ollama and return the model's raw text reply."""
+def validate_requirement(requirement: str) -> Optional[str]:
+    """Return an error message if the requirement is unusable, else None."""
+    if not requirement:
+        return "Requirement cannot be empty."
+    if len(requirement) < MIN_REQUIREMENT_LENGTH:
+        return (
+            f"Requirement is too short ({len(requirement)} characters). "
+            f"Please write at least {MIN_REQUIREMENT_LENGTH} characters."
+        )
+    return None
+
+
+def build_messages(requirement: str) -> List[Dict[str, str]]:
+    """Build the chat messages (system prompt + user requirement)."""
+    return [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": f"Requirement:\n{requirement}"},
+    ]
+
+
+def call_ollama(messages: List[Dict[str, str]]) -> str:
+    """Send chat messages to Ollama and return the model's raw text reply."""
     payload = {
         "model": MODEL,
-        "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": f"Requirement:\n{requirement}"},
-        ],
+        "messages": messages,
         "stream": False,
     }
 
@@ -41,11 +96,223 @@ def call_ollama(requirement: str) -> str:
     return body["message"]["content"]
 
 
+def clean_response(raw: str) -> str:
+    """Remove markdown fences and any text around the JSON object."""
+    text = raw.strip()
+
+    # Whole reply wrapped in a fence, with or without a "json" label.
+    fenced = re.match(r"^```(?:json)?\s*(.*?)\s*```$", text, re.DOTALL | re.IGNORECASE)
+    if fenced:
+        text = fenced.group(1).strip()
+
+    # Fallback: keep only the part from the first "{" to the last "}".
+    if not text.startswith("{"):
+        start = text.find("{")
+        end = text.rfind("}")
+        if start != -1 and end > start:
+            text = text[start : end + 1]
+
+    return text
+
+
+def parse_response(raw: str) -> Tuple[Optional[Any], Optional[str]]:
+    """Clean and parse the raw model reply as JSON. Return (data, error_message)."""
+    try:
+        return json.loads(clean_response(raw)), None
+    except json.JSONDecodeError as exc:
+        return None, f"Response is not valid JSON ({exc})."
+
+
+def validate_response(data: Any) -> List[str]:
+    """Check the parsed JSON against the data model. Return a list of errors."""
+    errors: List[str] = []
+
+    if not isinstance(data, dict):
+        return ["Top-level JSON value must be an object."]
+
+    # assumptions: required, list of strings, may be empty
+    assumptions = data.get("assumptions")
+    if assumptions is None:
+        errors.append("Missing field: 'assumptions'.")
+    elif not isinstance(assumptions, list) or not all(
+        isinstance(item, str) for item in assumptions
+    ):
+        errors.append("'assumptions' must be a list of strings.")
+
+    # test_cases: required, non-empty list
+    test_cases = data.get("test_cases")
+    if test_cases is None:
+        errors.append("Missing field: 'test_cases'.")
+        return errors
+    if not isinstance(test_cases, list) or not test_cases:
+        errors.append("'test_cases' must be a non-empty list.")
+        return errors
+
+    seen_ids = set()
+    for index, case in enumerate(test_cases, start=1):
+        label = f"test_cases[{index}]"
+
+        if not isinstance(case, dict):
+            errors.append(f"{label} must be an object.")
+            continue
+
+        missing = [f for f in REQUIRED_TEST_CASE_FIELDS if f not in case]
+        if missing:
+            errors.append(f"{label} is missing: {', '.join(missing)}.")
+
+        if case.get("category") not in ALLOWED_CATEGORIES:
+            errors.append(
+                f"{label} has invalid category {case.get('category')!r} "
+                f"(allowed: {', '.join(ALLOWED_CATEGORIES)})."
+            )
+
+        if case.get("priority") not in ALLOWED_PRIORITIES:
+            errors.append(
+                f"{label} has invalid priority {case.get('priority')!r} "
+                f"(allowed: {', '.join(ALLOWED_PRIORITIES)})."
+            )
+
+        steps = case.get("steps")
+        if "steps" in case and (
+            not isinstance(steps, list)
+            or not steps
+            or not all(isinstance(s, str) for s in steps)
+        ):
+            errors.append(f"{label} 'steps' must be a non-empty list of strings.")
+
+        for field in ("scenario", "preconditions", "expected_result"):
+            if field in case and not isinstance(case[field], str):
+                errors.append(f"{label} '{field}' must be a string.")
+
+        case_id = case.get("test_case_id")
+        if case_id is not None:
+            if case_id in seen_ids:
+                errors.append(f"Duplicate test_case_id: {case_id!r}.")
+            seen_ids.add(case_id)
+
+    return errors
+
+
+def check_response(raw: str) -> Tuple[Optional[dict], List[str]]:
+    """Parse and validate a raw reply. Return (data, errors); data is None on failure."""
+    data, parse_error = parse_response(raw)
+    if parse_error:
+        return None, [parse_error]
+
+    errors = validate_response(data)
+    if errors:
+        return None, errors
+
+    return data, []
+
+
+def find_warnings(data: dict) -> List[str]:
+    """Return non-fatal quality warnings for structurally valid data."""
+    warnings: List[str] = []
+    present = {case["category"] for case in data["test_cases"]}
+    for category in ALLOWED_CATEGORIES:
+        if category not in present:
+            warnings.append(f"No '{category}' test cases were generated.")
+    return warnings
+
+
+def format_test_cases(data: dict) -> str:
+    """Render validated test case data as readable text."""
+    divider = "=" * 60
+    lines: List[str] = []
+
+    assumptions = data["assumptions"]
+    if assumptions:
+        lines.append("Assumptions:")
+        for item in assumptions:
+            lines.append(f"  - {item}")
+        lines.append("")
+
+    counts = {category: 0 for category in ALLOWED_CATEGORIES}
+    for case in data["test_cases"]:
+        counts[case["category"]] += 1
+    summary = ", ".join(f"{count} {name}" for name, count in counts.items())
+    lines.append(f"Test cases ({len(data['test_cases'])}): {summary}")
+    lines.append("")
+
+    for case in data["test_cases"]:
+        lines.append(divider)
+        lines.append(
+            f"{case['test_case_id']} | {case['category']} | "
+            f"Priority: {case['priority']}"
+        )
+        lines.append(divider)
+        lines.append(f"Scenario:      {case['scenario']}")
+        lines.append(f"Preconditions: {case['preconditions']}")
+        lines.append("Steps:")
+        for number, step in enumerate(case["steps"], start=1):
+            lines.append(f"  {number}. {step}")
+        lines.append(f"Expected:      {case['expected_result']}")
+        lines.append("")
+
+    return "\n".join(lines)
+
+
+def generate_test_cases(requirement: str) -> Tuple[Optional[dict], List[str], str]:
+    """Call the model, retrying with the validation errors if the reply is invalid.
+
+    Returns (data, errors, last_raw_reply). data is None if every attempt failed.
+    """
+    messages = build_messages(requirement)
+    raw = ""
+    errors: List[str] = []
+
+    for attempt in range(MAX_RETRIES + 1):
+        if attempt > 0:
+            print(f"Response was invalid. Retrying ({attempt}/{MAX_RETRIES})...\n")
+            problems = "\n".join(f"- {message}" for message in errors)
+            messages = messages + [
+                {"role": "assistant", "content": raw},
+                {
+                    "role": "user",
+                    "content": (
+                        "Your previous reply was rejected for these reasons:\n"
+                        f"{problems}\n\n"
+                        "Return the corrected JSON only, using exactly the required "
+                        "structure. No explanations or markdown."
+                    ),
+                },
+            ]
+
+        raw = call_ollama(messages)
+        data, errors = check_response(raw)
+        if data is not None:
+            return data, [], raw
+
+    return None, errors, raw
+
+
 def main() -> None:
     requirement = get_requirement()
-    print("\nGenerating... (this can take a while on a laptop)\n")
-    result = call_ollama(requirement)
-    print(result)
+
+    error = validate_requirement(requirement)
+    if error:
+        print(f"Error: {error}")
+        sys.exit(1)
+
+    print("\nGenerating...\n")
+    data, errors, raw = generate_test_cases(requirement)
+
+    if data is None:
+        print("Error: could not get a valid response from the model:")
+        for message in errors:
+            print(f"  - {message}")
+        print("\n--- Last raw model output ---")
+        print(raw)
+        sys.exit(1)
+
+    if "--json" in sys.argv:
+        print(json.dumps(data, indent=2))
+    else:
+        print(format_test_cases(data))
+
+    for message in find_warnings(data):
+        print(f"\nWarning: {message}")
 
 
 if __name__ == "__main__":

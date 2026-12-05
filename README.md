@@ -19,7 +19,7 @@ Enter requirement: Users log in with email and password. Password must be at lea
 - Returns **structured JSON** (scenario, preconditions, steps, expected result, priority)
 - Lists **assumptions** the model made when the requirement was incomplete
 - Runs fully **offline** using a local model
-- Validates input and handles malformed model output [describe how: retry / cleanup / validation]
+- Validates input, strips markdown fences from model output, validates the JSON structure, and retries once with the validation errors if the reply is invalid
 
 ## Quick Start
 
@@ -55,10 +55,10 @@ python app.py
 
 | Feature | Status |
 |---|---|
-| CLI requirement input | [Done / In progress] |
-| Test case generation via Ollama | [Done / In progress] |
-| Structured JSON output | [Done / In progress] |
-| Output validation and error handling | [Planned] |
+| CLI requirement input | Done |
+| Test case generation via Ollama | Done |
+| Structured JSON output | Done |
+| Output validation and error handling | In progress (input and JSON validation, retry done; Ollama connection errors planned) |
 | CSV / JSON export | Planned |
 
 ## Key Results

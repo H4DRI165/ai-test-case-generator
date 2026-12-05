@@ -62,7 +62,9 @@ The application checks that:
 6. `steps` is a non-empty list.
 7. `test_case_id` values are unique.
 
-`[Update this list to match what your code actually enforces.]`
+Beyond the rules above, the code also checks that `assumptions` is a list of strings, and that `scenario`, `preconditions`, and `expected_result` are strings.
+
+Missing categories are reported as a **warning**, not an error: a requirement may not support all three. Validation covers structure only, not whether the test content is correct.
 
 ## Notes
 
