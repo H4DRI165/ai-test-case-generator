@@ -246,7 +246,8 @@ def format_test_cases(data: dict) -> str:
         lines.append(f"Preconditions: {case['preconditions']}")
         lines.append("Steps:")
         for number, step in enumerate(case["steps"], start=1):
-            lines.append(f"  {number}. {step}")
+            step_text = re.sub(r"^\s*\d+[.)]\s*", "", step)
+            lines.append(f"  {number}. {step_text}")
         lines.append(f"Expected:      {case['expected_result']}")
         lines.append("")
 
