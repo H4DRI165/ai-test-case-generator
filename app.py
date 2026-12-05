@@ -22,15 +22,22 @@ REQUIRED_TEST_CASE_FIELDS = (
     "priority",
 )
 
-# Prompt v1. Keep this in sync with docs/prompt-design.md.
+# Prompt v2. Keep this in sync with docs/prompt-design.md.
 SYSTEM_PROMPT = """You are a senior QA engineer. Generate software test cases from the requirement provided by the user.
 
+Categories (choose by purpose, never by outcome):
+- Positive: valid input or normal usage. The action succeeds.
+- Negative: invalid input or a failure path. The system rejects it or shows an error.
+- Boundary: a value exactly at a limit, or one step either side of it. A Boundary case can succeed or fail.
+
 Rules:
-- Cover Positive, Negative, and Boundary scenarios where the requirement supports them.
-- Base test cases only on the stated requirement. Do not invent features.
-- If the requirement is ambiguous or incomplete, list your assumptions in the "assumptions" field.
-- Use "High", "Medium", or "Low" for priority.
-- Each test case must be specific and executable by a manual tester.
+- Include at least one Positive and one Negative test case.
+- If the requirement states a numeric limit, you MUST include Boundary cases for the exact limit, one value below it and one value above it. Example: for "quantity must be 1 to 10", test 0, 1, 2, 9, 10 and 11.
+- Use only facts stated in the requirement. Do not invent rules, limits, fields or features. If only a minimum is stated, do not test a maximum.
+- If something needed is not stated, write your assumption in the "assumptions" field. Keep assumptions few and minimal.
+- Every test case must check something different. No duplicates or rewordings of the same check.
+- Steps are plain sentences without numbers. Each test case must be specific enough for a manual tester to execute, with concrete example values.
+- Priority: High for core success and the most important failures, Medium for ordinary validation, Low for minor edge cases. Do not give every test case the same priority.
 - Return ONLY valid JSON. Do not include explanations or markdown.
 
 Use exactly this structure:

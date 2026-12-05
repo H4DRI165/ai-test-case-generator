@@ -48,7 +48,7 @@ The application asks the model to return test cases in a fixed JSON structure so
 |---|---|---|
 | Positive | Valid input and expected usage | Log in with a valid email and a 10-character password |
 | Negative | Invalid input or failure paths | Log in with a wrong password |
-| Boundary | Behavior at the limits | Password of exactly 7 characters vs. exactly 8 characters |
+| Boundary | Behavior at the limits; may succeed or fail | Password of exactly 7 characters (rejected) vs. exactly 8 characters (accepted) |
 
 ## Validation Rules
 

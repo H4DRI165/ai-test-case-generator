@@ -11,19 +11,26 @@ The prompt should make the model:
 3. State assumptions instead of silently inventing requirements.
 4. Avoid duplicates and invented features.
 
-## Current Prompt (v1: initial draft)
+## Current Prompt (v2)
 
 **System prompt**
 
 ```text
 You are a senior QA engineer. Generate software test cases from the requirement provided by the user.
 
+Categories (choose by purpose, never by outcome):
+- Positive: valid input or normal usage. The action succeeds.
+- Negative: invalid input or a failure path. The system rejects it or shows an error.
+- Boundary: a value exactly at a limit, or one step either side of it. A Boundary case can succeed or fail.
+
 Rules:
-- Cover Positive, Negative, and Boundary scenarios where the requirement supports them.
-- Base test cases only on the stated requirement. Do not invent features.
-- If the requirement is ambiguous or incomplete, list your assumptions in the "assumptions" field.
-- Use "High", "Medium", or "Low" for priority.
-- Each test case must be specific and executable by a manual tester.
+- Include at least one Positive and one Negative test case.
+- If the requirement states a numeric limit, you MUST include Boundary cases for the exact limit, one value below it and one value above it. Example: for "quantity must be 1 to 10", test 0, 1, 2, 9, 10 and 11.
+- Use only facts stated in the requirement. Do not invent rules, limits, fields or features. If only a minimum is stated, do not test a maximum.
+- If something needed is not stated, write your assumption in the "assumptions" field. Keep assumptions few and minimal.
+- Every test case must check something different. No duplicates or rewordings of the same check.
+- Steps are plain sentences without numbers. Each test case must be specific enough for a manual tester to execute, with concrete example values.
+- Priority: High for core success and the most important failures, Medium for ordinary validation, Low for minor edge cases. Do not give every test case the same priority.
 - Return ONLY valid JSON. Do not include explanations or markdown.
 
 Use exactly this structure:
@@ -50,15 +57,19 @@ Requirement:
 {requirement}
 ```
 
+## Previous Prompts
+
+**v1 (initial draft)** differed from v2 in these ways: it listed no category definitions, said "Cover Positive, Negative, and Boundary scenarios where the requirement supports them", and had no rules about duplicates, step numbering, priority spread, or invented limits.
+
 ## Iteration Log
 
 Record one row per change. This is the evidence of your prompt engineering work.
 
 | Version | Problem observed | Change made | Result |
 |---|---|---|---|
-| v1 | Initial draft | n/a | 6 runs on the login requirement: 6/6 pure JSON and schema-valid, no fences. Boundary cases in only 2/6 runs. Invented or wrong content in 6/6 (e.g. "email is verified", password complexity rules, a 20-character maximum, a "password too long" error). Near-duplicate test cases in 3/6, with one run producing five variations of "invalid password". |
-| v2 | `[e.g. JSON wrapped in markdown fences]` | `[e.g. stronger "JSON only" instruction + cleanup step]` | `[e.g. fixed in 5/5 runs]` |
-| v3 | `[e.g. missing Boundary cases]` | `[e.g. explicit instruction to test limits]` | `[result]` |
+| v1 | Initial draft | n/a | 8 runs on the login requirement: 8/8 pure JSON and schema-valid, no fences. Boundary cases in 3/8 runs (in one of those, the exact-8 case was labeled Negative). Invented or wrong content in 8/8 (e.g. "email is verified", password complexity rules, a 15 or 20-character maximum, a "password too long" error, an 11-character password used as the "exactly 8" example). Near-duplicate cases in 3/8 (one run had five variations of "invalid password"). Success cases labeled Negative in 2/8. Priorities often all High. The model numbered its own steps, causing "1. 1." in output (fixed in the formatter). |
+| v2 | Boundary cases mostly missing; invented rules; duplicates; success cases labeled Negative; uniform priorities; model-numbered steps | Explicit category definitions (by purpose, not outcome); mandatory Boundary rule (limit, one below, one above) with an example from a different domain; no invented rules or limits; no duplicates; unnumbered steps; priority guidance | `[fill in after 6 runs: Boundary present x/6, invented content x/6, duplicates x/6, mislabeled x/6, priorities varied x/6]` |
+| v3 | `[e.g. missing Boundary cases]` | `[e.g. automatic retry when a category is absent]` | `[result]` |
 
 ## Techniques to Try
 
@@ -67,12 +78,13 @@ Test each one and record the effect in the log above.
 - **Few-shot example:** include one complete example test case in the prompt.
 - **Schema-constrained output:** pass a JSON schema through Ollama's `format` parameter.
 - **Lower temperature:** reduce randomness for more consistent structure.
-- **Explicit boundary guidance:** instruct the model to test the exact limit values mentioned in the requirement.
-- **Retry on invalid output:** re-prompt once with the validation error.
+- **Explicit boundary guidance:** instruct the model to test the exact limit values mentioned in the requirement. (Tried in v2.)
+- **Retry on invalid output:** re-prompt once with the validation error. (Implemented.)
+- **Retry on missing category:** re-prompt when a category is absent. (Planned if v2 still skips Boundary.)
 
 ## Observations
 
-- With the v1 prompt, qwen2.5:3b returned clean JSON in every run so far, so fence cleanup and retry are defensive and have not been needed in live runs.
-- The weak points are content, not structure: missing Boundary cases, invented preconditions, and wrong example values.
-- Planned for v2: explicit boundary instructions (test the exact limit, one below it and one above it) and a stricter rule against inventing rules not in the requirement.
-- The "where the requirement supports them" wording in v1 may let the model skip Boundary cases. v2 will name the exact values to test (limit, one below, one above).
+- With the v1 prompt, qwen2.5:3b returned clean JSON in all 8 runs, so fence cleanup and retry are defensive and have not been needed in live runs.
+- The weak points are content, not structure: missing Boundary cases, invented preconditions, wrong example values, and success cases labeled Negative.
+- The v1 wording "where the requirement supports them" was suspected to let the model skip Boundary cases. v2 removes it.
+- The v2 prompt example uses a different domain (quantity 1 to 10) so that it cannot leak the answer for the login test requirement.
