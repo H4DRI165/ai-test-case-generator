@@ -1,3 +1,4 @@
+import argparse
 import json
 import re
 import sys
@@ -22,8 +23,37 @@ REQUIRED_TEST_CASE_FIELDS = (
     "priority",
 )
 
-# Prompt v3. Keep this in sync with docs/prompt-design.md.
-SYSTEM_PROMPT = """You are a senior QA engineer. Generate software test cases from the requirement provided by the user.
+# Prompts. Keep these in sync with docs/prompt-design.md.
+# v1 is the original draft, kept only so the baseline can be measured.
+PROMPT_V1 = """You are a senior QA engineer. Generate software test cases from the requirement provided by the user.
+
+Rules:
+- Cover Positive, Negative, and Boundary scenarios where the requirement supports them.
+- Base test cases only on the stated requirement. Do not invent features.
+- If the requirement is ambiguous or incomplete, list your assumptions in the "assumptions" field.
+- Use "High", "Medium", or "Low" for priority.
+- Each test case must be specific and executable by a manual tester.
+- Return ONLY valid JSON. Do not include explanations or markdown.
+
+Use exactly this structure:
+{
+  "assumptions": ["string"],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive | Negative | Boundary",
+      "scenario": "string",
+      "preconditions": "string",
+      "steps": ["string"],
+      "expected_result": "string",
+      "priority": "High | Medium | Low"
+    }
+  ]
+}"""
+
+# v2: category definitions, three boundary cases per limit, stricter
+# no-invention rule, distinct-cases rule. Not yet evaluated.
+PROMPT_V2 = """You are a senior QA engineer. Generate software test cases from the requirement provided by the user.
 
 Categories (choose by purpose, never by outcome):
 - Positive: valid input or normal usage. The action succeeds.
@@ -57,6 +87,9 @@ Use exactly this structure:
   ]
 }"""
 
+PROMPTS = {"v1": PROMPT_V1, "v2": PROMPT_V2}
+DEFAULT_PROMPT_VERSION = "v2"
+
 
 def get_requirement() -> str:
     """Ask the user for a software requirement and return it."""
@@ -75,10 +108,12 @@ def validate_requirement(requirement: str) -> Optional[str]:
     return None
 
 
-def build_messages(requirement: str) -> List[Dict[str, str]]:
+def build_messages(
+    requirement: str, prompt_version: str = DEFAULT_PROMPT_VERSION
+) -> List[Dict[str, str]]:
     """Build the chat messages (system prompt + user requirement)."""
     return [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": PROMPTS[prompt_version]},
         {"role": "user", "content": f"Requirement:\n{requirement}"},
     ]
 
@@ -262,12 +297,14 @@ def format_test_cases(data: dict) -> str:
     return "\n".join(lines)
 
 
-def generate_test_cases(requirement: str) -> Tuple[Optional[dict], List[str], str]:
+def generate_test_cases(
+    requirement: str, prompt_version: str = DEFAULT_PROMPT_VERSION
+) -> Tuple[Optional[dict], List[str], str]:
     """Call the model, retrying with the validation errors if the reply is invalid.
 
     Returns (data, errors, last_raw_reply). data is None if every attempt failed.
     """
-    messages = build_messages(requirement)
+    messages = build_messages(requirement, prompt_version)
     raw = ""
     errors: List[str] = []
 
@@ -296,7 +333,22 @@ def generate_test_cases(requirement: str) -> Tuple[Optional[dict], List[str], st
     return None, errors, raw
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Generate QA test cases from a requirement."
+    )
+    parser.add_argument("--json", action="store_true", help="print raw JSON")
+    parser.add_argument(
+        "--prompt",
+        choices=sorted(PROMPTS),
+        default=DEFAULT_PROMPT_VERSION,
+        help=f"prompt version (default: {DEFAULT_PROMPT_VERSION})",
+    )
+    return parser.parse_args()
+
+
 def main() -> None:
+    args = parse_args()
     requirement = get_requirement()
 
     error = validate_requirement(requirement)
@@ -304,8 +356,8 @@ def main() -> None:
         print(f"Error: {error}")
         sys.exit(1)
 
-    print("\nGenerating...\n")
-    data, errors, raw = generate_test_cases(requirement)
+    print(f"\nGenerating (prompt {args.prompt})...\n")
+    data, errors, raw = generate_test_cases(requirement, args.prompt)
 
     if data is None:
         print("Error: could not get a valid response from the model:")
@@ -315,7 +367,7 @@ def main() -> None:
         print(raw)
         sys.exit(1)
 
-    if "--json" in sys.argv:
+    if args.json:
         print(json.dumps(data, indent=2))
     else:
         print(format_test_cases(data))
