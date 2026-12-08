@@ -12,7 +12,7 @@ The prompt should make the model:
 4. Avoid duplicates and invented features.
 5. (Phase 6) Ground each test case in retrieved spec text and cite it.
 
-## Current Prompt (v1: initial draft)
+## Prompt v1 (initial draft, baseline)
 
 **System prompt**
 
@@ -51,17 +51,21 @@ Requirement:
 {requirement}
 ```
 
-## v2 Draft (planned for Phase 3, not yet tested)
+## Current Prompt (v2: in code, not yet evaluated)
 
-The changes target the problems seen in v1. This is a draft: do not move it to "Current" or claim an effect until it has been run and logged below.
+`app.py` runs v2 by default; v1 stays available with `--prompt v1`. v2 has not been measured yet. Do not claim an effect until the Phase 3 baseline is logged below.
 
-Rules to change or add:
+Changes from v1:
 
-```text
-- For every numeric limit in the requirement, include Boundary test cases for the exact limit, one below it, and one above it.
-- Use only rules, limits, and behaviors stated in the requirement. If a detail you need is not stated, put it in "assumptions" and do not treat it as a fact in a test case.
-- Every test case must be distinct. Do not write more than one test case for the same kind of input and the same expected outcome.
-```
+- Categories are defined by purpose, not outcome. A Boundary case can succeed or fail.
+- Test count is 6 to 10, and all three categories are requested.
+- For every limit, write three Boundary cases: one below, one exactly at, one above. No limit stated means no Boundary cases.
+- Stricter no-invention rule: if only a minimum is stated, do not test a maximum. Unknowns go in `assumptions`.
+- Every test case must check something different.
+- Steps are plain sentences without numbers, with concrete example values.
+- Priority guidance: do not give every test case the same priority.
+
+Full text: see `PROMPT_V2` in `app.py`.
 
 ## Iteration Log
 
@@ -70,7 +74,7 @@ Record one row per change. This is the evidence of the prompt engineering work. 
 | Version | Problem observed | Change made | Result |
 |---|---|---|---|
 | v1 | Initial draft | n/a | 6 runs on the login requirement: 6/6 pure JSON and schema-valid, no fences. Boundary cases in only 2/6 runs. Invented or wrong content in 6/6 (e.g. "email is verified", password complexity rules, a 20-character maximum, a "password too long" error). Near-duplicate test cases in 3/6, with one run producing five variations of "invalid password". |
-| v2 | Boundary cases missing; invented rules; duplicates | Explicit limit / one-below / one-above rule; stricter no-invention rule with an assumptions escape hatch; distinct-cases rule | `[result after running on R1-R5]` |
+| v2 | Boundary cases missing; invented rules; duplicates | Category definitions by purpose; 6-10 cases; limit / one-below / one-above rule; stricter no-invention rule with an assumptions escape hatch; distinct-cases rule; priority guidance | `[result after running on R1-R5]` |
 | v3 | `[problem observed after v2]` | `[change]` | `[result]` |
 | v4 (Phase 6) | Invented content persists without source text | Add retrieved chunks and require `source_refs` | `[result: with vs without RAG]` |
 | v5 (Phase 7) | `[problem observed in single-prompt version]` | Separate generator and reviewer prompts | `[result: agent vs single prompt]` |
