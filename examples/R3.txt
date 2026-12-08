@@ -1,0 +1,1 @@
+A user who forgot their password enters their registered email to request a reset link. The link is sent by email, is valid for 30 minutes, and can be used only once. On the reset page the user enters a new password of at least 8 characters.

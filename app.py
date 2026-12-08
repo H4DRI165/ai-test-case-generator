@@ -1,7 +1,9 @@
 import argparse
 import json
 import re
+import socket
 import sys
+import urllib.error
 import urllib.request
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -118,6 +120,33 @@ def build_messages(
     ]
 
 
+class OllamaError(Exception):
+    """Raised when Ollama cannot be reached or returns an unusable reply."""
+
+
+def _read_http_error(exc: urllib.error.HTTPError) -> str:
+    """Return the error text from an Ollama HTTP error body, if there is one."""
+    try:
+        text = exc.read().decode("utf-8", errors="replace")
+    except Exception:
+        return ""
+    try:
+        parsed = json.loads(text)
+    except json.JSONDecodeError:
+        return text.strip()
+    if isinstance(parsed, dict) and isinstance(parsed.get("error"), str):
+        return parsed["error"]
+    return text.strip()
+
+
+def _timeout_error() -> OllamaError:
+    return OllamaError(
+        f"Request timed out after {TIMEOUT_SECONDS} seconds. "
+        "The model may still be loading, or the machine is busy. "
+        "Try again, or raise TIMEOUT_SECONDS in app.py."
+    )
+
+
 def call_ollama(messages: List[Dict[str, str]]) -> str:
     """Send chat messages to Ollama and return the model's raw text reply."""
     payload = {
@@ -133,10 +162,32 @@ def call_ollama(messages: List[Dict[str, str]]) -> str:
         method="POST",
     )
 
-    with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
-        body = json.loads(response.read().decode("utf-8"))
-
-    return body["message"]["content"]
+    try:
+        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+            body = json.loads(response.read().decode("utf-8"))
+        return body["message"]["content"]
+    except urllib.error.HTTPError as exc:
+        detail = _read_http_error(exc)
+        if exc.code == 404 and "not found" in detail.lower():
+            raise OllamaError(
+                f"Model '{MODEL}' is not downloaded. Run: ollama pull {MODEL}"
+            ) from exc
+        raise OllamaError(
+            f"Ollama returned HTTP {exc.code}: {detail or exc.reason}"
+        ) from exc
+    except urllib.error.URLError as exc:
+        if isinstance(exc.reason, (socket.timeout, TimeoutError)):
+            raise _timeout_error() from exc
+        raise OllamaError(
+            f"Cannot connect to Ollama at {OLLAMA_URL}. "
+            "Start it (open the Ollama app or run: ollama serve) and try again."
+        ) from exc
+    except (socket.timeout, TimeoutError) as exc:
+        raise _timeout_error() from exc
+    except (ValueError, KeyError, TypeError) as exc:
+        raise OllamaError("Ollama returned a reply in an unexpected format.") from exc
+    except OSError as exc:
+        raise OllamaError(f"Connection to Ollama failed: {exc}") from exc
 
 
 def clean_response(raw: str) -> str:
@@ -357,7 +408,11 @@ def main() -> None:
         sys.exit(1)
 
     print(f"\nGenerating (prompt {args.prompt})...\n")
-    data, errors, raw = generate_test_cases(requirement, args.prompt)
+    try:
+        data, errors, raw = generate_test_cases(requirement, args.prompt)
+    except OllamaError as exc:
+        print(f"Error: {exc}")
+        sys.exit(1)
 
     if data is None:
         print("Error: could not get a valid response from the model:")
