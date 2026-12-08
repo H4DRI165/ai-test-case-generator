@@ -1,0 +1,89 @@
+{
+  "assumptions": ["Passwords are case-sensitive"],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User successfully logs in with valid email and password",
+      "preconditions": "User account exists with valid email and password",
+      "steps": [
+        "User visits login page",
+        "User enters valid email and password (e.g., 'validuser@example.com', 'P@ssw0rd')",
+        "User clicks on login button",
+        "User is redirected to dashboard with no errors"
+      ],
+      "expected_result": "User is successfully logged in and redirected to the dashboard",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User attempts to log in with invalid password",
+      "preconditions": "User account exists with valid email",
+      "steps": [
+        "User visits login page",
+        "User enters valid email and invalid password (e.g., 'validuser@example.com', 'invalidpass')",
+        "User clicks on login button",
+        "User sees error message indicating incorrect password"
+      ],
+      "expected_result": "User sees an error message indicating incorrect password and is not logged in",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Negative",
+      "scenario": "User attempts to log in with password less than 8 characters",
+      "preconditions": "User account exists with valid email and password",
+      "steps": [
+        "User visits login page",
+        "User enters valid email and password with less than 8 characters (e.g., 'validuser@example.com', 'pass')",
+        "User clicks on login button",
+        "User sees error message indicating password length is too short"
+      ],
+      "expected_result": "User sees an error message indicating password length is too short and is not logged in",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Negative",
+      "scenario": "User attempts to log in with invalid email and valid password",
+      "preconditions": "User account exists with valid password",
+      "steps": [
+        "User visits login page",
+        "User enters invalid email and valid password (e.g., 'invaliduser@example.com', 'P@ssw0rd')",
+        "User clicks on login button",
+        "User sees error message indicating invalid email"
+      ],
+      "expected_result": "User sees an error message indicating invalid email and is not logged in",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Negative",
+      "scenario": "User attempts to log in with valid email and password of all numbers",
+      "preconditions": "User account exists with valid email and password",
+      "steps": [
+        "User visits login page",
+        "User enters valid email and password with all numbers (e.g., 'validuser@example.com', '12345678')",
+        "User clicks on login button",
+        "User sees error message indicating password contains only numbers"
+      ],
+      "expected_result": "User sees an error message indicating password contains only numbers and is not logged in",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC006",
+      "category": "Boundary",
+      "scenario": "User attempts to log in with password just below the minimum length requirement",
+      "preconditions": "User account exists with valid email and password",
+      "steps": [
+        "User visits login page",
+        "User enters valid email and password just below the minimum length requirement (e.g., 'validuser@example.com', 'P@ssw0rd')",
+        "User clicks on login button",
+        "User sees error message indicating password length is too short"
+      ],
+      "expected_result": "User sees an error message indicating password length is too short and is not logged in",
+      "priority": "Low"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "assumptions": ["Users must be able to upload a profile picture without any additional file types, sizes, or formats restrictions."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User uploads a profile picture with a file size of up to 2MB.",
+      "preconditions": "User is logged in and has a valid account.",
+      "steps": ["User selects a JPG image file from their device, ensuring its file size does not exceed 2MB, and uploads it through the profile picture upload form.", "User's profile picture is updated with the selected file."],
+      "expected_result": "User's profile picture is successfully updated with the selected JPG image file without any errors or issues.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User tries to upload a profile picture with a file size exceeding 2MB.",
+      "preconditions": "User is logged in and has a valid account.",
+      "steps": ["User selects a JPG image file from their device, ensuring its file size exceeds 2MB, and uploads it through the profile picture upload form."],
+      "expected_result": "User is prompted to upload a file that is not larger than 2MB, an error message is displayed, and the uploaded file is not saved to their profile picture.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Boundary",
+      "scenario": "User attempts to upload a profile picture with a file size exactly at 2MB.",
+      "preconditions": "User is logged in and has a valid account.",
+      "steps": ["User selects a JPG image file from their device, ensuring its file size is exactly 2MB, and uploads it through the profile picture upload form."],
+      "expected_result": "User's profile picture is successfully updated with the selected JPG image file without any errors or issues.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Negative",
+      "scenario": "User tries to upload a profile picture with a file size slightly less than 2MB.",
+      "preconditions": "User is logged in and has a valid account.",
+      "steps": ["User selects a JPG image file from their device, ensuring its file size is just under 2MB, and uploads it through the profile picture upload form."],
+      "expected_result": "User is prompted to upload a file that is not larger than 2MB, an error message is displayed, and the uploaded file is not saved to their profile picture.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Boundary",
+      "scenario": "User attempts to upload a profile picture with a file size slightly more than 2MB.",
+      "preconditions": "User is logged in and has a valid account.",
+      "steps": ["User selects a JPG image file from their device, ensuring its file size is just over 2MB, and uploads it through the profile picture upload form."],
+      "expected_result": "User is prompted to upload a file that is not larger than 2MB, an error message is displayed, and the uploaded file is not saved to their profile picture.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC006",
+      "category": "Negative",
+      "scenario": "User tries to upload a profile picture with a file type other than JPG.",
+      "preconditions": "User is logged in and has a valid account.",
+      "steps": ["User selects a PNG image file from their device, uploads it through the profile picture upload form."],
+      "expected_result": "User is prompted to upload a JPG image file, an error message is displayed, and the uploaded file is not saved to their profile picture.",
+      "priority": "Low"
+    }
+  ]
+}

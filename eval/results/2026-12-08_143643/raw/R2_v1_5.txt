@@ -1,0 +1,117 @@
+{
+  "assumptions": ["The email validation will not be checked against the database.", "The password complexity is defined as at least 8 characters without any special characters or numbers.", "Usernames and passwords are case-sensitive."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User registers with a valid username, email, and password.",
+      "preconditions": "User is on the registration page with all fields filled in.",
+      "steps": [
+        "User enters a valid username (e.g., 'testuser')",
+        "User enters a valid email (e.g., 'testuser@example.com')",
+        "User enters a valid password (e.g., 'Password123')",
+        "User clicks the registration button"
+      ],
+      "expected_result": "User registration is successful with a new account created.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User attempts to register with invalid credentials.",
+      "preconditions": "User is on the registration page with all fields filled in.",
+      "steps": [
+        "User enters an invalid username (e.g., 'a' for less than 3 characters)",
+        "User enters a valid email (e.g., 'testuser@example.com')",
+        "User enters a valid password (e.g., 'Password123')",
+        "User clicks the registration button"
+      ],
+      "expected_result": "Registration fails due to invalid username.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Negative",
+      "scenario": "User attempts to register with invalid email.",
+      "preconditions": "User is on the registration page with all fields filled in.",
+      "steps": [
+        "User enters a valid username (e.g., 'testuser')",
+        "User enters an invalid email (e.g., 'testuser@exam')",
+        "User enters a valid password (e.g., 'Password123')",
+        "User clicks the registration button"
+      ],
+      "expected_result": "Registration fails due to invalid email.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Negative",
+      "scenario": "User attempts to register with an already existing email.",
+      "preconditions": "User is on the registration page with all fields filled in.",
+      "steps": [
+        "User enters a valid username (e.g., 'testuser')",
+        "User enters an already existing email (e.g., 'testuser@example.com')",
+        "User enters a valid password (e.g., 'Password123')",
+        "User clicks the registration button"
+      ],
+      "expected_result": "Registration fails due to already existing email.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Negative",
+      "scenario": "User attempts to register with a very short password.",
+      "preconditions": "User is on the registration page with all fields filled in.",
+      "steps": [
+        "User enters a valid username (e.g., 'testuser')",
+        "User enters a valid email (e.g., 'testuser@example.com')",
+        "User enters a very short password (e.g., 'Password1')",
+        "User clicks the registration button"
+      ],
+      "expected_result": "Registration fails due to password length requirement.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC006",
+      "category": "Negative",
+      "scenario": "User attempts to register with no username.",
+      "preconditions": "User is on the registration page with all fields filled in.",
+      "steps": [
+        "User enters an invalid username (e.g., '')",
+        "User enters a valid email (e.g., 'testuser@example.com')",
+        "User enters a valid password (e.g., 'Password123')",
+        "User clicks the registration button"
+      ],
+      "expected_result": "Registration fails due to missing username field.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC007",
+      "category": "Negative",
+      "scenario": "User attempts to register with no email.",
+      "preconditions": "User is on the registration page with all fields filled in.",
+      "steps": [
+        "User enters a valid username (e.g., 'testuser')",
+        "User enters an invalid email (e.g., '')",
+        "User enters a valid password (e.g., 'Password123')",
+        "User clicks the registration button"
+      ],
+      "expected_result": "Registration fails due to missing email field.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC008",
+      "category": "Negative",
+      "scenario": "User attempts to register with no password.",
+      "preconditions": "User is on the registration page with all fields filled in.",
+      "steps": [
+        "User enters a valid username (e.g., 'testuser')",
+        "User enters a valid email (e.g., 'testuser@example.com')",
+        "User enters an invalid password (e.g., '')",
+        "User clicks the registration button"
+      ],
+      "expected_result": "Registration fails due to missing password field.",
+      "priority": "High"
+    }
+  ]
+}

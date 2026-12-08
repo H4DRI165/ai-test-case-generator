@@ -1,0 +1,84 @@
+{
+  "assumptions": ["Users have registered emails and valid email addresses."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User requests a password reset with a valid email",
+      "preconditions": "User has a registered email and valid email address",
+      "steps": [
+        "User navigates to the forgot password page",
+        "User enters valid registered email address",
+        "User clicks on 'Send me a reset link'"
+      ],
+      "expected_result": "A password reset email is sent to the registered email address",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User attempts to request a password reset with an invalid email",
+      "preconditions": "User has a registered email and invalid email address",
+      "steps": [
+        "User navigates to the forgot password page",
+        "User enters invalid email address",
+        "User clicks on 'Send me a reset link'"
+      ],
+      "expected_result": "An error message is displayed indicating an invalid email address",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Positive | Boundary",
+      "scenario": "User successfully resets password with a valid reset link",
+      "preconditions": "User has received a password reset email and used a valid reset link within 30 minutes",
+      "steps": [
+        "User clicks on the password reset email",
+        "User enters new password on the reset page",
+        "User confirms the new password",
+        "User logs in with the new password"
+      ],
+      "expected_result": "User is logged in with the new password",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Negative",
+      "scenario": "User attempts to reset password with a reset link outside of the 30-minute window",
+      "preconditions": "User has received a password reset email and used a reset link outside of the 30-minute window",
+      "steps": [
+        "User clicks on the password reset email",
+        "User enters new password on the reset page",
+        "User confirms the new password"
+      ],
+      "expected_result": "An error message is displayed indicating the reset link is invalid",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Negative",
+      "scenario": "User attempts to reset password with an invalid link",
+      "preconditions": "User has received a password reset email and used an invalid reset link",
+      "steps": [
+        "User clicks on the password reset email",
+        "User enters new password on the reset page",
+        "User confirms the new password"
+      ],
+      "expected_result": "An error message is displayed indicating the reset link is invalid",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC006",
+      "category": "Negative",
+      "scenario": "User enters a new password shorter than 8 characters",
+      "preconditions": "User has received a password reset email and used a valid reset link within the 30-minute window",
+      "steps": [
+        "User clicks on the password reset email",
+        "User enters a new password of less than 8 characters on the reset page",
+        "User confirms the new password"
+      ],
+      "expected_result": "An error message is displayed indicating the new password must be at least 8 characters",
+      "priority": "Medium"
+    }
+  ]
+}

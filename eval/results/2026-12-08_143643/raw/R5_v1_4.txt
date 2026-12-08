@@ -1,0 +1,62 @@
+{
+  "assumptions": ["Users are authenticated and have a valid account to upload a profile picture."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User successfully uploads a profile picture with a valid file type and size.",
+      "preconditions": "User is logged in and has a valid account.",
+      "steps": [
+        "Log in to the system as a user.",
+        "Navigate to the profile settings page.",
+        "Select a valid image file (e.g., JPEG, PNG) from the device.",
+        "Upload the image and confirm the upload by pressing the save or apply button.",
+        "Check if the uploaded image appears on the profile page."
+      ],
+      "expected_result": "The profile picture is successfully uploaded and displayed on the user's profile page.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User attempts to upload an invalid file type or size, resulting in an error.",
+      "preconditions": "User is logged in and has a valid account.",
+      "steps": [
+        "Log in to the system as a user.",
+        "Navigate to the profile settings page.",
+        "Select an invalid image file (e.g., a zip file) from the device.",
+        "Attempt to upload the invalid file and observe any error messages displayed."
+      ],
+      "expected_result": "An error message is displayed indicating the file type or size is invalid.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Boundary",
+      "scenario": "User attempts to upload a file within the file size limit, resulting in a successful upload.",
+      "preconditions": "User is logged in and has a valid account.",
+      "steps": [
+        "Log in to the system as a user.",
+        "Navigate to the profile settings page.",
+        "Select an image file that is close to the maximum allowed size.",
+        "Attempt to upload the file and observe if the upload is successful and the file appears on the profile page."
+      ],
+      "expected_result": "The file is successfully uploaded and appears on the user's profile page.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Boundary",
+      "scenario": "User attempts to upload a file beyond the file size limit, resulting in a failure.",
+      "preconditions": "User is logged in and has a valid account.",
+      "steps": [
+        "Log in to the system as a user.",
+        "Navigate to the profile settings page.",
+        "Select an image file that is significantly larger than the maximum allowed size.",
+        "Attempt to upload the file and observe any error messages displayed."
+      ],
+      "expected_result": "An error message is displayed indicating the file size exceeds the limit.",
+      "priority": "Medium"
+    }
+  ]
+}

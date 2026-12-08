@@ -1,0 +1,117 @@
+{
+  "assumptions": ["No additional assumptions provided."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User successfully registers with valid credentials",
+      "preconditions": "System is in a state where user registration is enabled and all required fields are accessible.",
+      "steps": [
+        "Visit the registration page and enter a username 'testuser123' which is between 3 and 20 characters long.",
+        "Enter a valid email address like 'testuser123@example.com'.",
+        "Provide a password 'StrongPassword123' which is at least 8 characters long.",
+        "Click the 'Register' button."
+      ],
+      "expected_result": "User registration is successful, and the user is logged in without any errors.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative - Invalid Username",
+      "scenario": "Attempt to register with an invalid username (too short)",
+      "preconditions": "User registration is enabled and all required fields are accessible.",
+      "steps": [
+        "Enter a username 'testu' which is less than 3 characters.",
+        "Provide a valid email address like 'testuser123@example.com'.",
+        "Provide a password 'StrongPassword123' which is at least 8 characters long.",
+        "Click the 'Register' button."
+      ],
+      "expected_result": "Registration fails due to invalid username length, and error message stating the username must be at least 3 characters.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Negative - Invalid Username",
+      "scenario": "Attempt to register with an invalid username (too long)",
+      "preconditions": "User registration is enabled and all required fields are accessible.",
+      "steps": [
+        "Enter a username 'testuser123456789' which is more than 20 characters long.",
+        "Provide a valid email address like 'testuser123@example.com'.",
+        "Provide a password 'StrongPassword123' which is at least 8 characters long.",
+        "Click the 'Register' button."
+      ],
+      "expected_result": "Registration fails due to invalid username length, and error message stating the username must be between 3 and 20 characters.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Negative - Invalid Email",
+      "scenario": "Attempt to register with an invalid email address",
+      "preconditions": "User registration is enabled and all required fields are accessible.",
+      "steps": [
+        "Enter a valid username 'testuser123'.",
+        "Provide an invalid email address like 'testuser123@example'.",
+        "Provide a password 'StrongPassword123' which is at least 8 characters long.",
+        "Click the 'Register' button."
+      ],
+      "expected_result": "Registration fails due to invalid email format, and error message stating the email is not a valid email address.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Negative - Password Too Short",
+      "scenario": "Attempt to register with a password less than 8 characters",
+      "preconditions": "User registration is enabled and all required fields are accessible.",
+      "steps": [
+        "Enter a valid username 'testuser123'.",
+        "Provide a valid email address like 'testuser123@example.com'.",
+        "Provide a password 'pass' which is less than 8 characters long.",
+        "Click the 'Register' button."
+      ],
+      "expected_result": "Registration fails due to password length, and error message stating the password must be at least 8 characters long.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC006",
+      "category": "Boundary - Empty Username",
+      "scenario": "Attempt to register with an empty username",
+      "preconditions": "User registration is enabled and all required fields are accessible.",
+      "steps": [
+        "Enter an empty username.",
+        "Provide a valid email address like 'testuser123@example.com'.",
+        "Provide a password 'StrongPassword123' which is at least 8 characters long.",
+        "Click the 'Register' button."
+      ],
+      "expected_result": "Registration fails due to missing username, and error message stating a username is required.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC007",
+      "category": "Boundary - Empty Email",
+      "scenario": "Attempt to register with an empty email address",
+      "preconditions": "User registration is enabled and all required fields are accessible.",
+      "steps": [
+        "Enter a valid username 'testuser123'.",
+        "Enter an empty email address.",
+        "Provide a password 'StrongPassword123' which is at least 8 characters long.",
+        "Click the 'Register' button."
+      ],
+      "expected_result": "Registration fails due to missing email address, and error message stating an email address is required.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC008",
+      "category": "Boundary - Empty Password",
+      "scenario": "Attempt to register with an empty password",
+      "preconditions": "User registration is enabled and all required fields are accessible.",
+      "steps": [
+        "Enter a valid username 'testuser123'.",
+        "Provide a valid email address like 'testuser123@example.com'.",
+        "Enter an empty password.",
+        "Click the 'Register' button."
+      ],
+      "expected_result": "Registration fails due to missing password, and error message stating a password is required.",
+      "priority": "High"
+    }
+  ]
+}

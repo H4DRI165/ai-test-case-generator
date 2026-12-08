@@ -1,0 +1,58 @@
+{
+  "assumptions": ["Assume all email addresses are unique and valid as per email validation rules."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User registers successfully with valid username, email, and password.",
+      "preconditions": "User is on the registration page with all fields filled out.",
+      "steps": [
+        "User enters a valid 8-character password.",
+        "User enters a valid 3-character username.",
+        "User enters a valid email address.",
+        "User clicks the 'Register' button."
+      ],
+      "expected_result": "User is successfully registered and redirected to the login page.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User attempts to register with invalid or insufficient data.",
+      "preconditions": "User is on the registration page with partial or invalid input.",
+      "steps": [
+        "User attempts to enter a password less than 8 characters.",
+        "User attempts to enter a username less than 3 characters.",
+        "User attempts to enter an invalid email address.",
+        "User attempts to enter a duplicate email address.",
+        "User attempts to leave any required field blank."
+      ],
+      "expected_result": "Registration fails with appropriate error messages and input validation is performed.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Boundary",
+      "scenario": "User attempts to register with boundary values for username length.",
+      "preconditions": "User is on the registration page with a boundary value for username length (e.g., 2, 21 characters).",
+      "steps": [
+        "User attempts to enter a username with 2 characters.",
+        "User attempts to enter a username with 21 characters."
+      ],
+      "expected_result": "Input validation fails and appropriate error messages are displayed.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Boundary",
+      "scenario": "User attempts to register with boundary values for password length.",
+      "preconditions": "User is on the registration page with a boundary value for password length (e.g., 7, 9 characters).",
+      "steps": [
+        "User attempts to enter a password with 7 characters.",
+        "User attempts to enter a password with 9 characters."
+      ],
+      "expected_result": "Input validation fails and appropriate error messages are displayed.",
+      "priority": "Medium"
+    }
+  ]
+}

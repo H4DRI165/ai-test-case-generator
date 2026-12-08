@@ -1,0 +1,50 @@
+{
+  "assumptions": ["Password length includes special characters, numbers, and letters."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User logs in with a password that meets the length requirement.",
+      "preconditions": "User has an account with a valid email address.",
+      "steps": ["User enters a password of 8 characters and a valid email address."],
+      "expected_result": "User is successfully logged in.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User tries to log in with a password that is too short.",
+      "preconditions": "User has a valid email address and password length less than 8 characters.",
+      "steps": ["User enters a password of 7 characters and a valid email address."],
+      "expected_result": "Password error message displayed, login attempt fails.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Boundary",
+      "scenario": "User logs in with a password on the exact length limit.",
+      "preconditions": "User has a valid email address and password length exactly 8 characters.",
+      "steps": ["User enters a password of 8 characters and a valid email address."],
+      "expected_result": "User is successfully logged in.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Boundary",
+      "scenario": "User logs in with a password just below the length limit.",
+      "preconditions": "User has a valid email address and password length 7 characters.",
+      "steps": ["User enters a password of 7 characters and a valid email address."],
+      "expected_result": "Password error message displayed, login attempt fails.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Boundary",
+      "scenario": "User logs in with a password just above the length limit.",
+      "preconditions": "User has a valid email address and password length 9 characters.",
+      "steps": ["User enters a password of 9 characters and a valid email address."],
+      "expected_result": "Password error message displayed, login attempt fails.",
+      "priority": "Medium"
+    }
+  ]
+}

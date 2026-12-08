@@ -1,0 +1,82 @@
+{
+  "assumptions": ["User can enter a valid email address.", "User has a registered email address.", "User's password reset request has not expired."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User requests a password reset with a valid email and enters a new password of at least 8 characters.",
+      "preconditions": "User has a registered email address.",
+      "steps": [
+        "User enters valid email address in the password reset request form.",
+        "User enters a new password of at least 8 characters in the password field.",
+        "User clicks the 'Send Reset Link' button."
+      ],
+      "expected_result": "Password reset link is sent to the user's email, new password is successfully set, and user is redirected to the login page.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User requests a password reset with a non-existent email.",
+      "preconditions": "User attempts to send a password reset request with a non-existent email.",
+      "steps": [
+        "User enters a non-existent email address in the password reset request form.",
+        "User clicks the 'Send Reset Link' button."
+      ],
+      "expected_result": "The system should display an error message indicating that the email address is invalid or does not exist.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Negative",
+      "scenario": "User requests a password reset with an existing email but enters a new password less than 8 characters.",
+      "preconditions": "User has a registered email address and requests a password reset, but enters a new password less than 8 characters.",
+      "steps": [
+        "User enters a valid email address in the password reset request form.",
+        "User enters a new password less than 8 characters in the password field.",
+        "User clicks the 'Send Reset Link' button."
+      ],
+      "expected_result": "The system should display an error message indicating that the new password must be at least 8 characters long.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Boundary",
+      "scenario": "User requests a password reset with an existing email and enters a new password that is exactly 8 characters.",
+      "preconditions": "User has a registered email address and requests a password reset, but enters a new password exactly 8 characters.",
+      "steps": [
+        "User enters a valid email address in the password reset request form.",
+        "User enters a new password exactly 8 characters in the password field.",
+        "User clicks the 'Send Reset Link' button."
+      ],
+      "expected_result": "Password reset link is sent to the user's email, new password is successfully set, and user is redirected to the login page.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Boundary",
+      "scenario": "User requests a password reset with an existing email and enters a new password that is one character more than 8 characters.",
+      "preconditions": "User has a registered email address and requests a password reset, but enters a new password exactly 9 characters.",
+      "steps": [
+        "User enters a valid email address in the password reset request form.",
+        "User enters a new password exactly 9 characters in the password field.",
+        "User clicks the 'Send Reset Link' button."
+      ],
+      "expected_result": "The system should display an error message indicating that the new password must be at least 8 characters long.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC006",
+      "category": "Boundary",
+      "scenario": "User requests a password reset with an existing email and enters a new password that is one character less than 8 characters.",
+      "preconditions": "User has a registered email address and requests a password reset, but enters a new password exactly 7 characters.",
+      "steps": [
+        "User enters a valid email address in the password reset request form.",
+        "User enters a new password exactly 7 characters in the password field.",
+        "User clicks the 'Send Reset Link' button."
+      ],
+      "expected_result": "Password reset link is sent to the user's email, new password is successfully set, and user is redirected to the login page.",
+      "priority": "Medium"
+    }
+  ]
+}

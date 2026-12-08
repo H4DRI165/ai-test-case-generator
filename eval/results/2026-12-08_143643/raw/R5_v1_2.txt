@@ -1,0 +1,47 @@
+{
+  "assumptions": ["Users can navigate to the profile section without any issues."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User uploads a valid image file type",
+      "preconditions": "User is logged in and on the profile section.",
+      "steps": [
+        "User clicks on the profile picture upload button.",
+        "User selects a valid image file (e.g., .jpg, .png) from their device.",
+        "User clicks on the 'Upload' button.",
+        "User sees a confirmation message indicating the image was successfully uploaded."
+      ],
+      "expected_result": "The profile picture is uploaded successfully and the user is redirected to the profile page with the new image.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User attempts to upload an invalid image file type",
+      "preconditions": "User is logged in and on the profile section.",
+      "steps": [
+        "User clicks on the profile picture upload button.",
+        "User selects an invalid image file (e.g., a text document) from their device.",
+        "User clicks on the 'Upload' button.",
+        "User sees an error message indicating the file type is not allowed."
+      ],
+      "expected_result": "An error message is displayed, and the user is informed that the file type is not allowed.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Boundary",
+      "scenario": "User attempts to upload a very large file",
+      "preconditions": "User is logged in and on the profile section.",
+      "steps": [
+        "User clicks on the profile picture upload button.",
+        "User selects a very large image file (e.g., 10MB) from their device.",
+        "User clicks on the 'Upload' button.",
+        "User sees an error message indicating the file size exceeds the allowed limit."
+      ],
+      "expected_result": "An error message is displayed, and the user is informed that the file size exceeds the allowed limit.",
+      "priority": "Medium"
+    }
+  ]
+}

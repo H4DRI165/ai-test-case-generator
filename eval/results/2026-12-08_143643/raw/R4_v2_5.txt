@@ -1,0 +1,89 @@
+{
+  "assumptions": ["The minimum quantity is 1 and the maximum quantity is 10 as stated in the requirement."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Negative",
+      "scenario": "Test adding a product with a quantity less than 1",
+      "preconditions": "Ensure the product is in stock and available for purchase.",
+      "steps": [
+        "Go to the product page",
+        "Click the 'Add to Cart' button",
+        "Enter a quantity less than 1 (e.g., 0)",
+        "Click 'Add to Cart'"
+      ],
+      "expected_result": "An error message is displayed indicating the quantity must be at least 1.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "Test adding a product with a quantity more than 10",
+      "preconditions": "Ensure the product is in stock and available for purchase.",
+      "steps": [
+        "Go to the product page",
+        "Click the 'Add to Cart' button",
+        "Enter a quantity more than 10 (e.g., 11)",
+        "Click 'Add to Cart'"
+      ],
+      "expected_result": "An error message is displayed indicating the quantity must be at most 10.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Positive",
+      "scenario": "Test adding a product with a valid quantity",
+      "preconditions": "Ensure the product is in stock and available for purchase.",
+      "steps": [
+        "Go to the product page",
+        "Click the 'Add to Cart' button",
+        "Enter a valid quantity (e.g., 5)",
+        "Click 'Add to Cart'"
+      ],
+      "expected_result": "The product is successfully added to the cart with the specified quantity.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Boundary",
+      "scenario": "Test adding a product with the minimum quantity",
+      "preconditions": "Ensure the product is in stock and available for purchase.",
+      "steps": [
+        "Go to the product page",
+        "Click the 'Add to Cart' button",
+        "Enter the minimum quantity (1)",
+        "Click 'Add to Cart'"
+      ],
+      "expected_result": "The product is successfully added to the cart with the minimum quantity of 1.",
+      "priority": "Low"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Boundary",
+      "scenario": "Test adding a product with the maximum quantity",
+      "preconditions": "Ensure the product is in stock and available for purchase.",
+      "steps": [
+        "Go to the product page",
+        "Click the 'Add to Cart' button",
+        "Enter the maximum quantity (10)",
+        "Click 'Add to Cart'"
+      ],
+      "expected_result": "The product is successfully added to the cart with the maximum quantity of 10.",
+      "priority": "Low"
+    },
+    {
+      "test_case_id": "TC006",
+      "category": "Boundary",
+      "scenario": "Test adding a product with a quantity exactly at the boundary",
+      "preconditions": "Ensure the product is in stock and available for purchase.",
+      "steps": [
+        "Go to the product page",
+        "Click the 'Add to Cart' button",
+        "Enter a quantity exactly at the boundary (e.g., 9 or 11)",
+        "Click 'Add to Cart'"
+      ],
+      "expected_result": "The product is successfully added to the cart with the boundary quantity.",
+      "priority": "Low"
+    }
+  ]
+}

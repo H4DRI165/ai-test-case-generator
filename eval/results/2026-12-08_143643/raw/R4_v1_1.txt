@@ -1,0 +1,61 @@
+{
+  "assumptions": ["The quantity must be an integer value between 1 and 10 inclusive."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "Add a product with quantity 1 to the cart.",
+      "preconditions": "Ensure the product is available and the shopper is authenticated.",
+      "steps": [
+        "Navigate to the product page.",
+        "Click on the 'Add to Cart' button.",
+        "Enter quantity '1' in the quantity input field.",
+        "Click 'Add to Cart' button again to confirm the order."
+      ],
+      "expected_result": "Product added to the cart successfully with quantity 1.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "Attempt to add a product with a quantity of 0 to the cart.",
+      "preconditions": "Ensure the product is available and the shopper is authenticated.",
+      "steps": [
+        "Navigate to the product page.",
+        "Click on the 'Add to Cart' button.",
+        "Enter quantity '0' in the quantity input field.",
+        "Click 'Add to Cart' button again to confirm the order."
+      ],
+      "expected_result": "Error message 'Quantity must be greater than 0' is displayed.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Negative",
+      "scenario": "Attempt to add a product with a quantity of 11 to the cart.",
+      "preconditions": "Ensure the product is available and the shopper is authenticated.",
+      "steps": [
+        "Navigate to the product page.",
+        "Click on the 'Add to Cart' button.",
+        "Enter quantity '11' in the quantity input field.",
+        "Click 'Add to Cart' button again to confirm the order."
+      ],
+      "expected_result": "Error message 'Quantity must be between 1 and 10' is displayed.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Boundary",
+      "scenario": "Add a product with quantity 10 to the cart.",
+      "preconditions": "Ensure the product is available and the shopper is authenticated.",
+      "steps": [
+        "Navigate to the product page.",
+        "Click on the 'Add to Cart' button.",
+        "Enter quantity '10' in the quantity input field.",
+        "Click 'Add to Cart' button again to confirm the order."
+      ],
+      "expected_result": "Product added to the cart successfully with quantity 10.",
+      "priority": "High"
+    }
+  ]
+}

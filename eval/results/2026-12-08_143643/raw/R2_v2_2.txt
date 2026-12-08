@@ -1,0 +1,96 @@
+{
+  "assumptions": ["Assumption: Email validation checks include checking for a '@' symbol and a domain extension like '.com', '.org', etc."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "Register a user with valid credentials.",
+      "preconditions": "User already registered with a different username, email, and password.",
+      "steps": [
+        "User enters a username of 'user123' (within the character limit).",
+        "User enters a valid email address 'user@example.com'.",
+        "User enters a password 'Password123'."
+      ],
+      "expected_result": "User account is successfully created with the provided information.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "Attempt to register with invalid email format.",
+      "preconditions": "User already registered with a different username and password.",
+      "steps": [
+        "User enters a username of 'user123' (within the character limit).",
+        "User enters an invalid email format 'user@example' (missing '@' symbol).",
+        "User enters a password 'Password123'."
+      ],
+      "expected_result": "Registration fails due to invalid email format, an error message is displayed.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Negative",
+      "scenario": "Attempt to register with already registered email.",
+      "preconditions": "User already registered with a different username and password.",
+      "steps": [
+        "User enters a username of 'user123' (within the character limit).",
+        "User enters a registered email 'user@example.com'.",
+        "User enters a password 'Password123'."
+      ],
+      "expected_result": "Registration fails due to email already registered, an error message is displayed.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Negative",
+      "scenario": "Attempt to register with invalid email domain.",
+      "preconditions": "User already registered with a different username and password.",
+      "steps": [
+        "User enters a username of 'user123' (within the character limit).",
+        "User enters an email 'user@example' with a non-existing domain.",
+        "User enters a password 'Password123'."
+      ],
+      "expected_result": "Registration fails due to invalid email domain, an error message is displayed.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Boundary",
+      "scenario": "Register with minimum character limit for username.",
+      "preconditions": "User already registered with a different username, email, and password.",
+      "steps": [
+        "User enters a username of 'user' (minimum limit).",
+        "User enters a valid email address 'user@example.com'.",
+        "User enters a password 'Password123'."
+      ],
+      "expected_result": "User account is successfully created with the provided information.",
+      "priority": "Low"
+    },
+    {
+      "test_case_id": "TC006",
+      "category": "Boundary",
+      "scenario": "Register with maximum character limit for username.",
+      "preconditions": "User already registered with a different username, email, and password.",
+      "steps": [
+        "User enters a username of 'user1234567890' (maximum limit).",
+        "User enters a valid email address 'user@example.com'.",
+        "User enters a password 'Password123'."
+      ],
+      "expected_result": "User account is successfully created with the provided information.",
+      "priority": "Low"
+    },
+    {
+      "test_case_id": "TC007",
+      "category": "Boundary",
+      "scenario": "Register with valid email and password, but invalid username.",
+      "preconditions": "User already registered with a different username, email, and password.",
+      "steps": [
+        "User enters a username of 'us' (below the minimum limit).",
+        "User enters a valid email address 'user@example.com'.",
+        "User enters a password 'Password123'."
+      ],
+      "expected_result": "Registration fails due to invalid username, an error message is displayed.",
+      "priority": "Medium"
+    }
+  ]
+}

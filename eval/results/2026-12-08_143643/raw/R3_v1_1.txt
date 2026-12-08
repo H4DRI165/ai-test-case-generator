@@ -1,0 +1,86 @@
+{
+  "assumptions": ["The user has an active account and registered email address."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User requests password reset by entering registered email",
+      "preconditions": "User has an active account and registered email address",
+      "steps": [
+        "Navigate to the password reset page",
+        "Enter the registered email address",
+        "Click the submit button"
+      ],
+      "expected_result": "A password reset email is sent to the registered email address",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User tries to reset password with invalid email",
+      "preconditions": "User has an active account but invalid email address",
+      "steps": [
+        "Navigate to the password reset page",
+        "Enter an invalid email address",
+        "Click the submit button"
+      ],
+      "expected_result": "An error message is displayed indicating the email address is not registered",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Boundary",
+      "scenario": "User tries to reset password with registered email",
+      "preconditions": "User has an active account and valid email address",
+      "steps": [
+        "Navigate to the password reset page",
+        "Enter the registered email address",
+        "Click the submit button"
+      ],
+      "expected_result": "A password reset email is sent to the registered email address",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Positive",
+      "scenario": "User receives password reset email and uses it successfully",
+      "preconditions": "User has an active account, registered email address, and a valid password reset email",
+      "steps": [
+        "Receive the password reset email",
+        "Open the email and click the password reset link",
+        "Enter a new password of at least 8 characters",
+        "Click the submit button"
+      ],
+      "expected_result": "User is logged in with the new password",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Negative",
+      "scenario": "User tries to use a password reset email that has already been used",
+      "preconditions": "User has an active account, registered email address, and a valid password reset email that has already been used",
+      "steps": [
+        "Receive the password reset email",
+        "Open the email and click the password reset link",
+        "Enter a new password of at least 8 characters",
+        "Click the submit button"
+      ],
+      "expected_result": "An error message is displayed indicating the email has already been used",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC006",
+      "category": "Negative",
+      "scenario": "User tries to use a password reset email after the 30 minute window",
+      "preconditions": "User has an active account, registered email address, and a valid password reset email that is not within the 30 minute window",
+      "steps": [
+        "Receive the password reset email",
+        "Open the email and click the password reset link",
+        "Enter a new password of at least 8 characters",
+        "Click the submit button"
+      ],
+      "expected_result": "An error message is displayed indicating the email is expired",
+      "priority": "High"
+    }
+  ]
+}

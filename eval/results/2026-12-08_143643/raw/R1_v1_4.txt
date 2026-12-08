@@ -1,0 +1,79 @@
+{
+  "assumptions": ["Passwords are case-sensitive.", "Email format is valid (contains '@' and '.')."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User logs in with a valid email and a password of exactly 8 characters.",
+      "preconditions": "The application is fully functional and the user has a valid account.",
+      "steps": [
+        "Open the login page.",
+        "Enter a valid email in the email field.",
+        "Enter a password of exactly 8 characters in the password field.",
+        "Click the login button.",
+        "Verify the user is logged in."
+      ],
+      "expected_result": "The user is successfully logged in.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User attempts to log in with a password that is less than 8 characters.",
+      "preconditions": "The application is fully functional and the user has a valid account.",
+      "steps": [
+        "Open the login page.",
+        "Enter a valid email in the email field.",
+        "Enter a password that is less than 8 characters in the password field.",
+        "Click the login button.",
+        "Verify that the login attempt fails and an error message is displayed."
+      ],
+      "expected_result": "The login attempt fails and an error message is displayed indicating the password is too short.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Negative",
+      "scenario": "User attempts to log in with a password that is more than 16 characters.",
+      "preconditions": "The application is fully functional and the user has a valid account.",
+      "steps": [
+        "Open the login page.",
+        "Enter a valid email in the email field.",
+        "Enter a password that is more than 16 characters in the password field.",
+        "Click the login button.",
+        "Verify that the login attempt fails and an error message is displayed."
+      ],
+      "expected_result": "The login attempt fails and an error message is displayed indicating the password is too long.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Negative",
+      "scenario": "User attempts to log in with an invalid password (all uppercase letters).",
+      "preconditions": "The application is fully functional and the user has a valid account.",
+      "steps": [
+        "Open the login page.",
+        "Enter a valid email in the email field.",
+        "Enter a password of exactly 8 characters in uppercase letters in the password field.",
+        "Click the login button.",
+        "Verify that the login attempt fails and an error message is displayed."
+      ],
+      "expected_result": "The login attempt fails and an error message is displayed indicating the password is incorrect.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Negative",
+      "scenario": "User attempts to log in with a blank password.",
+      "preconditions": "The application is fully functional and the user has a valid account.",
+      "steps": [
+        "Open the login page.",
+        "Enter a valid email in the email field.",
+        "Click the login button.",
+        "Verify that the login attempt fails and an error message is displayed."
+      ],
+      "expected_result": "The login attempt fails and an error message is displayed indicating the password is required.",
+      "priority": "Medium"
+    }
+  ]
+}

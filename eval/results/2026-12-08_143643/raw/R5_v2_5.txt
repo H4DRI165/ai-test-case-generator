@@ -1,0 +1,68 @@
+{
+  "assumptions": ["Users can upload images of various formats and sizes."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "Upload a valid image file (JPEG format).",
+      "preconditions": "User is logged in and has a profile.",
+      "steps": ["User navigates to the profile settings page.", "User selects the 'Upload Profile Picture' button.", "User chooses a valid JPEG image file (e.g., 'image.jpg') from their device.", "User clicks 'Upload' or 'Save' button.", "User verifies the image is displayed on the profile page."],
+      "expected_result": "The profile picture is uploaded successfully and displayed on the profile page.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "Attempt to upload a non-image file (PDF file).",
+      "preconditions": "User is logged in and has a profile.",
+      "steps": ["User navigates to the profile settings page.", "User selects the 'Upload Profile Picture' button.", "User chooses a PDF file from their device.", "User attempts to upload the file.", "User verifies the error message indicating the file type is not allowed."],
+      "expected_result": "The system displays an error message indicating the uploaded file is not an image.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Negative",
+      "scenario": "Attempt to upload a large image file (2 MB).",
+      "preconditions": "User is logged in and has a profile.",
+      "steps": ["User navigates to the profile settings page.", "User selects the 'Upload Profile Picture' button.", "User chooses a JPEG image file larger than 2 MB.", "User attempts to upload the file.", "User verifies the error message indicating the file size is too large."],
+      "expected_result": "The system displays an error message indicating the uploaded file exceeds the maximum size limit.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Negative",
+      "scenario": "Attempt to upload a file with a restricted file extension (PNG).",
+      "preconditions": "User is logged in and has a profile.",
+      "steps": ["User navigates to the profile settings page.", "User selects the 'Upload Profile Picture' button.", "User chooses a PNG image file from their device.", "User attempts to upload the file.", "User verifies the error message indicating the file type is not allowed."],
+      "expected_result": "The system displays an error message indicating the uploaded file is not an image.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Boundary",
+      "scenario": "Attempt to upload a file exactly at the 2 MB limit (2048 KB).",
+      "preconditions": "User is logged in and has a profile.",
+      "steps": ["User navigates to the profile settings page.", "User selects the 'Upload Profile Picture' button.", "User chooses a JPEG image file exactly 2 MB in size.", "User attempts to upload the file.", "User verifies the error message indicating the file size is too large."],
+      "expected_result": "The system displays an error message indicating the uploaded file exceeds the maximum size limit.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC006",
+      "category": "Boundary",
+      "scenario": "Attempt to upload a file just below the 2 MB limit (1999 KB).",
+      "preconditions": "User is logged in and has a profile.",
+      "steps": ["User navigates to the profile settings page.", "User selects the 'Upload Profile Picture' button.", "User chooses a JPEG image file just below 2 MB in size.", "User attempts to upload the file.", "User verifies the image is uploaded successfully and displayed on the profile page."],
+      "expected_result": "The profile picture is uploaded successfully and displayed on the profile page.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC007",
+      "category": "Boundary",
+      "scenario": "Attempt to upload a file just above the 2 MB limit (2049 KB).",
+      "preconditions": "User is logged in and has a profile.",
+      "steps": ["User navigates to the profile settings page.", "User selects the 'Upload Profile Picture' button.", "User chooses a JPEG image file just above 2 MB in size.", "User attempts to upload the file.", "User verifies the error message indicating the file size is too large."],
+      "expected_result": "The system displays an error message indicating the uploaded file exceeds the maximum size limit.",
+      "priority": "Low"
+    }
+  ]
+}

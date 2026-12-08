@@ -1,0 +1,68 @@
+{
+  "assumptions": ["User account exists and is active."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User requests password reset using valid email address and receives a valid reset link within 30 minutes.",
+      "preconditions": "User has an active account and registered an email address.",
+      "steps": [
+        "User navigates to the password reset page and enters the registered email address.",
+        "User clicks the 'Send Reset Link' button.",
+        "User checks their inbox for a reset email containing a valid reset link.",
+        "User clicks the reset link in the email and is redirected to the password reset page."
+      ],
+      "expected_result": "User receives a valid reset link within 30 minutes and is redirected to the password reset page.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User requests password reset using an invalid email address and does not receive any response or error message.",
+      "preconditions": "User has an active account and registered an email address.",
+      "steps": [
+        "User navigates to the password reset page and enters a non-existent email address.",
+        "User clicks the 'Send Reset Link' button."
+      ],
+      "expected_result": "User does not receive any response or error message, indicating the email address is invalid.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Boundary",
+      "scenario": "User requests password reset using a common email domain and receives a valid reset link within 30 minutes.",
+      "preconditions": "User has an active account and registered an email address from a common domain.",
+      "steps": [
+        "User navigates to the password reset page and enters a common email domain address.",
+        "User clicks the 'Send Reset Link' button."
+      ],
+      "expected_result": "User receives a valid reset link within 30 minutes and is redirected to the password reset page.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Boundary",
+      "scenario": "User requests password reset using a non-existent email domain and receives a valid reset link within 30 minutes.",
+      "preconditions": "User has an active account and registered an email address from a non-existent domain.",
+      "steps": [
+        "User navigates to the password reset page and enters a non-existent email domain address.",
+        "User clicks the 'Send Reset Link' button."
+      ],
+      "expected_result": "User receives a valid reset link within 30 minutes and is redirected to the password reset page.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Negative",
+      "scenario": "User requests password reset using an existing email address after the reset link has expired and does not receive a valid response.",
+      "preconditions": "User has an active account and registered an email address.",
+      "steps": [
+        "User navigates to the password reset page and enters a previously used email address from a non-existent domain.",
+        "User clicks the 'Send Reset Link' button.",
+        "User attempts to use the reset link more than 30 minutes after the initial request."
+      ],
+      "expected_result": "User does not receive a valid response and is not redirected to the password reset page.",
+      "priority": "High"
+    }
+  ]
+}

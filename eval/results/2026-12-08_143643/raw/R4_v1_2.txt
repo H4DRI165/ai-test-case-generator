@@ -1,0 +1,75 @@
+{
+  "assumptions": ["No other actions affect the product's quantity when added to cart."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "Add a product to the cart with a quantity of 1",
+      "preconditions": "User is on the product page and has a valid account.",
+      "steps": [
+        "User navigates to the product page and selects the product.",
+        "User clicks on the 'Add to Cart' button.",
+        "User selects a quantity of 1.",
+        "User clicks on the 'Add to Cart' button again to confirm the quantity selection."
+      ],
+      "expected_result": "The product is successfully added to the cart with a quantity of 1.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Positive",
+      "scenario": "Add a product to the cart with a quantity of 5",
+      "preconditions": "User is on the product page and has a valid account.",
+      "steps": [
+        "User navigates to the product page and selects the product.",
+        "User clicks on the 'Add to Cart' button.",
+        "User selects a quantity of 5.",
+        "User clicks on the 'Add to Cart' button again to confirm the quantity selection."
+      ],
+      "expected_result": "The product is successfully added to the cart with a quantity of 5.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Positive",
+      "scenario": "Add a product to the cart with a quantity of 10",
+      "preconditions": "User is on the product page and has a valid account.",
+      "steps": [
+        "User navigates to the product page and selects the product.",
+        "User clicks on the 'Add to Cart' button.",
+        "User selects a quantity of 10.",
+        "User clicks on the 'Add to Cart' button again to confirm the quantity selection."
+      ],
+      "expected_result": "The product is successfully added to the cart with a quantity of 10.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Negative",
+      "scenario": "Attempt to add a product to the cart with a quantity less than 1",
+      "preconditions": "User is on the product page and has a valid account.",
+      "steps": [
+        "User navigates to the product page and selects the product.",
+        "User clicks on the 'Add to Cart' button.",
+        "User selects a quantity of 0.",
+        "User clicks on the 'Add to Cart' button again to confirm the quantity selection."
+      ],
+      "expected_result": "The system should reject the invalid quantity and display an error message.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Negative",
+      "scenario": "Attempt to add a product to the cart with a quantity greater than 10",
+      "preconditions": "User is on the product page and has a valid account.",
+      "steps": [
+        "User navigates to the product page and selects the product.",
+        "User clicks on the 'Add to Cart' button.",
+        "User selects a quantity of 11.",
+        "User clicks on the 'Add to Cart' button again to confirm the quantity selection."
+      ],
+      "expected_result": "The system should reject the invalid quantity and display an error message.",
+      "priority": "Medium"
+    }
+  ]
+}

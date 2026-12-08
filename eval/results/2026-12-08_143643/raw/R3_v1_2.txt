@@ -1,0 +1,70 @@
+{
+  "assumptions": ["A user exists with a registered email address.", "The system can send emails successfully.", "The email service supports sending links that expire within 30 minutes.", "The reset password functionality is designed to prevent multiple password resets with the same email in the same 30-minute window."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User requests a password reset via email",
+      "preconditions": "User has registered an email address and clicks on the 'Forgot password' link.",
+      "steps": [
+        "The user enters their registered email address in the provided field.",
+        "The user clicks the 'Submit' button to request a password reset.",
+        "An email is sent to the registered email address with a password reset link.",
+        "The email contains a link that expires in 30 minutes and can be used only once.",
+        "The user clicks the reset link and is redirected to the password reset page."
+      ],
+      "expected_result": "The user is redirected to the password reset page where they can enter a new password.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User tries to reset password with an invalid email address",
+      "preconditions": "User does not have a registered email address and tries to request a password reset.",
+      "steps": [
+        "The user enters an invalid email address in the provided field.",
+        "The user clicks the 'Submit' button to request a password reset.",
+        "The system should not send an email and should inform the user that the email address is invalid or does not exist."
+      ],
+      "expected_result": "User is informed that the email address is invalid or does not exist.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Negative",
+      "scenario": "User tries to reset password with an expired link",
+      "preconditions": "User receives an email with a password reset link that has expired.",
+      "steps": [
+        "The user clicks on the expired password reset link.",
+        "The system should inform the user that the link is expired and cannot be used."
+      ],
+      "expected_result": "User is informed that the link is expired and cannot be used.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Negative",
+      "scenario": "User tries to reset password with an already used link",
+      "preconditions": "User receives an email with a password reset link that has already been used.",
+      "steps": [
+        "The user clicks on the already used password reset link.",
+        "The system should inform the user that the link has already been used and cannot be used again."
+      ],
+      "expected_result": "User is informed that the link has already been used and cannot be used again.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Boundary",
+      "scenario": "User tries to reset password with a short password",
+      "preconditions": "User tries to reset their password with a password that is less than 8 characters.",
+      "steps": [
+        "The user enters a password that is less than 8 characters in length.",
+        "The user clicks the 'Submit' button to reset their password.",
+        "The system should inform the user that the password is too short and must be at least 8 characters long."
+      ],
+      "expected_result": "User is informed that the password is too short and must be at least 8 characters long.",
+      "priority": "Medium"
+    }
+  ]
+}

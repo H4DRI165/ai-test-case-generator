@@ -278,11 +278,14 @@ def validate_response(data: Any) -> List[str]:
             if field in case and not isinstance(case[field], str):
                 errors.append(f"{label} '{field}' must be a string.")
 
-        case_id = case.get("test_case_id")
-        if case_id is not None:
-            if case_id in seen_ids:
+        if "test_case_id" in case:
+            case_id = case["test_case_id"]
+            if not isinstance(case_id, str) or not case_id.strip():
+                errors.append(f"{label} 'test_case_id' must be a non-empty string.")
+            elif case_id in seen_ids:
                 errors.append(f"Duplicate test_case_id: {case_id!r}.")
-            seen_ids.add(case_id)
+            else:
+                seen_ids.add(case_id)
 
     return errors
 

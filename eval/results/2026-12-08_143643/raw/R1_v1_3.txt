@@ -1,0 +1,47 @@
+{
+  "assumptions": ["Users will use valid email and password combinations."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User logs in with valid email and password of at least 8 characters.",
+      "preconditions": "User account exists and has email and password set.",
+      "steps": [
+        "1. Open login page.",
+        "2. Enter valid email address.",
+        "3. Enter valid password that is at least 8 characters long.",
+        "4. Click 'Login' button."
+      ],
+      "expected_result": "User is logged in successfully.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User logs in with a valid email and a password of less than 8 characters.",
+      "preconditions": "User account exists and has email and password set.",
+      "steps": [
+        "1. Open login page.",
+        "2. Enter valid email address.",
+        "3. Enter password of less than 8 characters.",
+        "4. Click 'Login' button."
+      ],
+      "expected_result": "Login attempt fails, display error message indicating password length is insufficient.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Boundary",
+      "scenario": "User logs in with a valid email and a password of exactly 8 characters.",
+      "preconditions": "User account exists and has email and password set.",
+      "steps": [
+        "1. Open login page.",
+        "2. Enter valid email address.",
+        "3. Enter password of exactly 8 characters.",
+        "4. Click 'Login' button."
+      ],
+      "expected_result": "User is logged in successfully.",
+      "priority": "Medium"
+    }
+  ]
+}

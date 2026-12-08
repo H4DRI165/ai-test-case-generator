@@ -1,0 +1,182 @@
+{
+  "assumptions": ["Passwords are case sensitive.", "Username can only contain letters, numbers, and underscores."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User registers with valid data",
+      "preconditions": "User account does not already exist",
+      "steps": [
+        "User navigates to registration page",
+        "User enters valid username (e.g., 'testuser123')",
+        "User enters valid email (e.g., 'testuser123@example.com')",
+        "User enters valid password (e.g., 'Password123!')",
+        "User submits registration form"
+      ],
+      "expected_result": "User is registered successfully and receives a confirmation email",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User attempts to register with invalid data",
+      "preconditions": "User account does not already exist",
+      "steps": [
+        "User navigates to registration page",
+        "User enters username with less than 3 characters (e.g., 'ab')",
+        "User enters valid email (e.g., 'testuser123@example.com')",
+        "User enters valid password (e.g., 'Password123!')",
+        "User submits registration form"
+      ],
+      "expected_result": "User receives an error message indicating username must be at least 3 characters",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Negative",
+      "scenario": "User attempts to register with invalid data",
+      "preconditions": "User account does not already exist",
+      "steps": [
+        "User navigates to registration page",
+        "User enters username with more than 20 characters (e.g., 'usernameusernameusernameusernameusernameusernameusernameusernameusernameusernameusername')",
+        "User enters valid email (e.g., 'testuser123@example.com')",
+        "User enters valid password (e.g., 'Password123!')",
+        "User submits registration form"
+      ],
+      "expected_result": "User receives an error message indicating username must be less than 20 characters",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Negative",
+      "scenario": "User attempts to register with invalid email",
+      "preconditions": "User account does not already exist",
+      "steps": [
+        "User navigates to registration page",
+        "User enters valid username (e.g., 'testuser123')",
+        "User enters invalid email (e.g., 'invalidemail.com')",
+        "User enters valid password (e.g., 'Password123!')",
+        "User submits registration form"
+      ],
+      "expected_result": "User receives an error message indicating email is not a valid email address",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Negative",
+      "scenario": "User attempts to register with already registered email",
+      "preconditions": "User account does not already exist",
+      "steps": [
+        "User navigates to registration page",
+        "User enters valid username (e.g., 'testuser123')",
+        "User enters email of already registered user (e.g., 'validuser@example.com')",
+        "User enters valid password (e.g., 'Password123!')",
+        "User submits registration form"
+      ],
+      "expected_result": "User receives an error message indicating email is already registered",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC006",
+      "category": "Negative",
+      "scenario": "User attempts to register with invalid email format",
+      "preconditions": "User account does not already exist",
+      "steps": [
+        "User navigates to registration page",
+        "User enters valid username (e.g., 'testuser123')",
+        "User enters email with no domain (e.g., 'user@example')",
+        "User enters valid password (e.g., 'Password123!')",
+        "User submits registration form"
+      ],
+      "expected_result": "User receives an error message indicating email is not a valid email address",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC007",
+      "category": "Negative",
+      "scenario": "User attempts to register with missing email field",
+      "preconditions": "User account does not already exist",
+      "steps": [
+        "User navigates to registration page",
+        "User enters valid username (e.g., 'testuser123')",
+        "User enters valid password (e.g., 'Password123!')",
+        "User submits registration form"
+      ],
+      "expected_result": "User receives an error message indicating email field is required",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC008",
+      "category": "Negative",
+      "scenario": "User attempts to register with missing username field",
+      "preconditions": "User account does not already exist",
+      "steps": [
+        "User navigates to registration page",
+        "User enters valid email (e.g., 'testuser123@example.com')",
+        "User enters valid password (e.g., 'Password123!')",
+        "User submits registration form"
+      ],
+      "expected_result": "User receives an error message indicating username field is required",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC009",
+      "category": "Negative",
+      "scenario": "User attempts to register with missing password field",
+      "preconditions": "User account does not already exist",
+      "steps": [
+        "User navigates to registration page",
+        "User enters valid username (e.g., 'testuser123')",
+        "User enters valid email (e.g., 'testuser123@example.com')",
+        "User submits registration form"
+      ],
+      "expected_result": "User receives an error message indicating password field is required",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC010",
+      "category": "Negative",
+      "scenario": "User attempts to register with invalid email format (no at symbol)",
+      "preconditions": "User account does not already exist",
+      "steps": [
+        "User navigates to registration page",
+        "User enters valid username (e.g., 'testuser123')",
+        "User enters email without an '@' (e.g., 'testuser123@example')",
+        "User enters valid password (e.g., 'Password123!')",
+        "User submits registration form"
+      ],
+      "expected_result": "User receives an error message indicating email is not a valid email address",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC011",
+      "category": "Negative",
+      "scenario": "User attempts to register with special characters in username (e.g., 'user@123')",
+      "preconditions": "User account does not already exist",
+      "steps": [
+        "User navigates to registration page",
+        "User enters valid email (e.g., 'testuser123@example.com')",
+        "User enters valid password (e.g., 'Password123!')",
+        "User enters username with special characters (e.g., 'user@123')",
+        "User submits registration form"
+      ],
+      "expected_result": "User receives an error message indicating username must contain only letters, numbers, and underscores",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC012",
+      "category": "Negative",
+      "scenario": "User attempts to register with special characters in password (e.g., 'Password!@#')",
+      "preconditions": "User account does not already exist",
+      "steps": [
+        "User navigates to registration page",
+        "User enters valid username (e.g., 'testuser123')",
+        "User enters valid email (e.g., 'testuser123@example.com')",
+        "User enters valid password with special characters (e.g., 'Password!@#')",
+        "User submits registration form"
+      ],
+      "expected_result": "User receives an error message indicating password must be at least 8 characters",
+      "priority": "High"
+    }
+  ]
+}

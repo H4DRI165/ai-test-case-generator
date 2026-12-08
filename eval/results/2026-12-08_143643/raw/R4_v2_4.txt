@@ -1,0 +1,96 @@
+{
+  "assumptions": ["The minimum quantity is 1 and the maximum quantity is 10 as stated in the requirement."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Negative",
+      "scenario": "Add a product with a quantity less than 1 (e.g., quantity 0)",
+      "preconditions": "The shopper is on the product page with the product they want to add to the cart.",
+      "steps": [
+        "The shopper navigates to the product page.",
+        "The shopper enters a quantity of 0 in the cart quantity input field.",
+        "The shopper clicks the 'Add to Cart' button."
+      ],
+      "expected_result": "An error message is displayed indicating that the quantity cannot be less than 1.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "Add a product with a quantity greater than 10 (e.g., quantity 11)",
+      "preconditions": "The shopper is on the product page with the product they want to add to the cart.",
+      "steps": [
+        "The shopper navigates to the product page.",
+        "The shopper enters a quantity of 11 in the cart quantity input field.",
+        "The shopper clicks the 'Add to Cart' button."
+      ],
+      "expected_result": "An error message is displayed indicating that the quantity cannot be greater than 10.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Positive",
+      "scenario": "Add a product with a quantity of 1 (e.g., quantity 1)",
+      "preconditions": "The shopper is on the product page with the product they want to add to the cart.",
+      "steps": [
+        "The shopper navigates to the product page.",
+        "The shopper enters a quantity of 1 in the cart quantity input field.",
+        "The shopper clicks the 'Add to Cart' button."
+      ],
+      "expected_result": "The product is successfully added to the cart with a quantity of 1.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Positive",
+      "scenario": "Add a product with a quantity of 5 (e.g., quantity 5)",
+      "preconditions": "The shopper is on the product page with the product they want to add to the cart.",
+      "steps": [
+        "The shopper navigates to the product page.",
+        "The shopper enters a quantity of 5 in the cart quantity input field.",
+        "The shopper clicks the 'Add to Cart' button."
+      ],
+      "expected_result": "The product is successfully added to the cart with a quantity of 5.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Boundary",
+      "scenario": "Add a product with the minimum quantity of 1 (e.g., quantity 1)",
+      "preconditions": "The shopper is on the product page with the product they want to add to the cart.",
+      "steps": [
+        "The shopper navigates to the product page.",
+        "The shopper enters a quantity of 1 in the cart quantity input field.",
+        "The shopper clicks the 'Add to Cart' button."
+      ],
+      "expected_result": "The product is successfully added to the cart with a quantity of 1.",
+      "priority": "Low"
+    },
+    {
+      "test_case_id": "TC006",
+      "category": "Boundary",
+      "scenario": "Add a product with the maximum quantity of 10 (e.g., quantity 10)",
+      "preconditions": "The shopper is on the product page with the product they want to add to the cart.",
+      "steps": [
+        "The shopper navigates to the product page.",
+        "The shopper enters a quantity of 10 in the cart quantity input field.",
+        "The shopper clicks the 'Add to Cart' button."
+      ],
+      "expected_result": "The product is successfully added to the cart with a quantity of 10.",
+      "priority": "Low"
+    },
+    {
+      "test_case_id": "TC007",
+      "category": "Boundary",
+      "scenario": "Add a product with one more than the maximum quantity (e.g., quantity 11)",
+      "preconditions": "The shopper is on the product page with the product they want to add to the cart.",
+      "steps": [
+        "The shopper navigates to the product page.",
+        "The shopper enters a quantity of 11 in the cart quantity input field.",
+        "The shopper clicks the 'Add to Cart' button."
+      ],
+      "expected_result": "An error message is displayed indicating that the quantity cannot be greater than 10.",
+      "priority": "Low"
+    }
+  ]
+}

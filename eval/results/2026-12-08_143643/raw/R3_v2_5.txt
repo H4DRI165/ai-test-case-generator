@@ -1,0 +1,96 @@
+{
+  "assumptions": ["Email is a valid email address format"],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User requests a password reset link successfully with a valid email",
+      "preconditions": "User has registered an email address with the system",
+      "steps": [
+        "User navigates to the password reset page",
+        "User enters a valid email address",
+        "User clicks the submit button"
+      ],
+      "expected_result": "A password reset link is sent to the provided email address",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User attempts to request a password reset link with an invalid email",
+      "preconditions": "User has registered an email address with the system",
+      "steps": [
+        "User navigates to the password reset page",
+        "User enters an invalid email address (e.g., 12345@invalid.com)",
+        "User clicks the submit button"
+      ],
+      "expected_result": "An error message is displayed indicating the email address is invalid",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Boundary",
+      "scenario": "User requests a password reset link with an email at the limit of 50 characters",
+      "preconditions": "User has registered an email address with the system",
+      "steps": [
+        "User navigates to the password reset page",
+        "User enters an email address with exactly 50 characters",
+        "User clicks the submit button"
+      ],
+      "expected_result": "A password reset link is sent to the provided email address",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Boundary",
+      "scenario": "User requests a password reset link with an email just below the 50 character limit (49 characters)",
+      "preconditions": "User has registered an email address with the system",
+      "steps": [
+        "User navigates to the password reset page",
+        "User enters an email address with exactly 49 characters",
+        "User clicks the submit button"
+      ],
+      "expected_result": "A password reset link is sent to the provided email address",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Boundary",
+      "scenario": "User requests a password reset link with an email just above the 50 character limit (51 characters)",
+      "preconditions": "User has registered an email address with the system",
+      "steps": [
+        "User navigates to the password reset page",
+        "User enters an email address with exactly 51 characters",
+        "User clicks the submit button"
+      ],
+      "expected_result": "An error message is displayed indicating the email address is invalid",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC006",
+      "category": "Negative",
+      "scenario": "User attempts to request a password reset link with an email address that does not exist",
+      "preconditions": "User has registered an email address with the system",
+      "steps": [
+        "User navigates to the password reset page",
+        "User enters an email address that does not exist (e.g., invalidemail@invalid.com)",
+        "User clicks the submit button"
+      ],
+      "expected_result": "An error message is displayed indicating the email address is invalid",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC007",
+      "category": "Positive",
+      "scenario": "User successfully resets their password with a valid new password",
+      "preconditions": "User has received a password reset link via email and clicked on the link",
+      "steps": [
+        "User navigates to the password reset page",
+        "User enters a new password that meets the requirements (e.g., 8 characters or more)",
+        "User clicks the submit button"
+      ],
+      "expected_result": "The user's password is successfully updated",
+      "priority": "High"
+    }
+  ]
+}

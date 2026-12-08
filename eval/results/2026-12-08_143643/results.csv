@@ -1,0 +1,51 @@
+﻿run_id,requirement,prompt,run,model,valid_json,schema_valid,num_cases,positive,negative,boundary,all_3_categories,boundary_present,time_s,llm_calls,errors,call_failed,boundary_correct,duplicates,invented_cases,notes
+R1_v1_1,R1,v1,1,qwen2.5:3b,1,1,6,1,4,1,1,1,10.6,1,,0,N,1,1,TC006 'just below' uses an 8-char value; TC006 repeats TC003; TC005 invents all-numbers rule
+R1_v1_2,R1,v1,2,qwen2.5:3b,1,1,3,1,2,0,0,0,6.6,1,,0,N,0,0,No Boundary case
+R1_v1_3,R1,v1,3,qwen2.5:3b,1,1,3,1,1,1,1,1,6.1,1,,0,N,0,0,Only exactly-8 tested; no 7 or 9
+R1_v1_4,R1,v1,4,qwen2.5:3b,1,1,5,1,4,0,0,0,9.6,1,,0,N,0,1,No 7 or 9 case; TC003 invents 16-char maximum
+R1_v1_5,R1,v1,5,qwen2.5:3b,1,1,3,1,1,1,1,1,6.7,1,,0,N,0,0,Only exactly-8 tested
+R1_v2_1,R1,v2,1,qwen2.5:3b,1,1,6,1,4,1,1,1,9.4,1,,0,Y,1,0,7/8/9 correct; TC006 repeats TC004; 9-char case labelled Negative
+R1_v2_2,R1,v2,2,qwen2.5:3b,1,1,3,1,1,1,1,1,6.0,1,,0,N,1,0,TC003 expects 9 chars to fail (wrong); TC003 repeats 7-char check of TC001
+R1_v2_3,R1,v2,3,qwen2.5:3b,1,1,5,1,1,3,1,1,8.1,1,,0,Y,0,0,7/8/9 correct
+R1_v2_4,R1,v2,4,qwen2.5:3b,1,1,5,1,3,1,1,1,8.8,1,,0,Y,0,0,7/8/9 correct; 7 and 9 cases labelled Negative
+R1_v2_5,R1,v2,5,qwen2.5:3b,1,1,5,1,1,3,1,1,7.3,1,,0,N,2,0,"TC005 expects 9 chars to fail (wrong); TC003 repeats TC001, TC004 repeats TC002"
+R2_v1_1,R2,v1,1,qwen2.5:3b,1,1,12,1,11,0,0,0,20.4,1,,0,N,1,2,"No Boundary case; TC010 repeats TC006; TC001 invents confirmation email; TC012 invents password special-char rule, wrong expected result"
+R2_v1_2,R2,v1,2,qwen2.5:3b,1,0,0,0,0,0,0,0,12.8,1,"test_cases[2] has invalid category 'Negative | Boundary' (allowed: Positive, Negative, Boundary). | test_cases[6] has invalid category 'Negative | Boundary' (allowed: Positive, Negative, Boundary).",0,,,,Schema invalid; manual review not applicable
+R2_v1_3,R2,v1,3,qwen2.5:3b,1,1,4,1,1,2,1,1,7.6,1,,0,N,0,0,Username 2/21 and password 7/9 only; 9-char password expected to fail (wrong); no 4/19/20
+R2_v1_4,R2,v1,4,qwen2.5:3b,1,0,0,0,0,0,0,0,14.8,1,"test_cases[2] has invalid category 'Negative - Invalid Username' (allowed: Positive, Negative, Boundary). | test_cases[3] has invalid category 'Negative - Invalid Username' (allowed: Positive, Negative, Boundary). | test_cases[4] has invalid category 'Negative - Invalid Email' (allowed: Positive, Negative, Boundary). | test_cases[5] has invalid category 'Negative - Password Too Short' (allowed: Positive, Negative, Boundary). | test_cases[6] has invalid category 'Boundary - Empty Username' (allowed: Positive, Negative, Boundary). | test_cases[7] has invalid category 'Boundary - Empty Email' (allowed: Positive, Negative, Boundary). | test_cases[8] has invalid category 'Boundary - Empty Password' (allowed: Positive, Negative, Boundary).",0,,,,Schema invalid; manual review not applicable
+R2_v1_5,R2,v1,5,qwen2.5:3b,1,1,8,1,7,0,0,0,13.9,1,,0,N,0,0,No boundary values; TC005 'very short' password has 9 chars (valid)
+R2_v2_1,R2,v2,1,qwen2.5:3b,1,1,7,1,3,3,1,1,12.2,1,,0,N,0,0,Username 19/20/21 good; no 2/3/4; password 7 and 8 but no 9; TC001 expects success with 7-char password (wrong)
+R2_v2_2,R2,v2,2,qwen2.5:3b,1,1,7,1,3,3,1,1,11.9,1,,0,N,1,0,"Boundary values wrong: 'user' (4) as minimum, 14 chars as maximum; TC004 repeats TC002"
+R2_v2_3,R2,v2,3,qwen2.5:3b,1,1,7,1,4,2,1,1,12.4,1,,0,N,2,1,"Missing 2/4/7; TC003 repeats TC002, TC006 same class as TC002; TC005 invents 20-char password maximum"
+R2_v2_4,R2,v2,4,qwen2.5:3b,1,0,0,0,0,0,0,0,8.7,1,"test_cases[1] is missing: priority. | test_cases[1] has invalid priority None (allowed: Low, Medium, High). | test_cases[2] is missing: priority. | test_cases[2] has invalid priority None (allowed: Low, Medium, High). | test_cases[3] is missing: priority. | test_cases[3] has invalid priority None (allowed: Low, Medium, High).",0,,,,Schema invalid; manual review not applicable
+R2_v2_5,R2,v2,5,qwen2.5:3b,1,1,7,1,3,3,1,1,12.9,1,,0,N,2,0,"Username 2/3/20/21, no 4/19; 7-char password accepted (wrong) in TC001/5/6; TC005 repeats TC001, TC007 repeats TC004"
+R3_v1_1,R3,v1,1,qwen2.5:3b,1,1,6,2,3,1,1,1,9.8,1,,0,N,1,1,No 29/30/31 minute or 7/8/9 case; TC003 repeats TC001; TC004 invents auto-login
+R3_v1_2,R3,v1,2,qwen2.5:3b,1,1,5,1,3,1,1,1,10.1,1,,0,N,0,0,No exact limit values
+R3_v1_3,R3,v1,3,qwen2.5:3b,1,1,5,1,2,2,1,1,9.8,1,,0,N,1,2,TC003 repeats TC001; TC003/TC004 invent email-domain boundary cases; TC002 expected result contradicts itself
+R3_v1_4,R3,v1,4,qwen2.5:3b,1,1,5,2,3,0,0,0,11.1,1,,0,N,0,1,No exact limit values; TC005 invents auto-login
+R3_v1_5,R3,v1,5,qwen2.5:3b,1,0,0,0,0,0,0,0,10.2,1,"test_cases[3] has invalid category 'Positive | Boundary' (allowed: Positive, Negative, Boundary).",0,,,,Schema invalid; manual review not applicable
+R3_v2_1,R3,v2,1,qwen2.5:3b,1,1,7,2,3,2,1,1,13.0,1,,0,N,0,3,TC003/TC004 invent email-length limits; TC005 invents system outage; TC006 treats 8-char 'password' as too short
+R3_v2_2,R3,v2,2,qwen2.5:3b,1,1,6,1,2,3,1,1,12.4,1,,0,N,0,0,Password 7/8/9 present but 7 expected to succeed and 9 to fail (wrong); no 30-minute cases; request and reset steps merged into one form
+R3_v2_3,R3,v2,3,qwen2.5:3b,1,1,6,2,3,1,1,1,10.3,1,,0,N,1,0,30/31 minute cases have no executable steps; no 29; TC005 repeats TC001; five cases share identical steps
+R3_v2_4,R3,v2,4,qwen2.5:3b,1,1,6,1,2,3,1,1,10.9,1,,0,N,0,3,TC003/4/5 invent email-length limits (8/7/30); TC006 mislabelled as email reuse
+R3_v2_5,R3,v2,5,qwen2.5:3b,1,1,7,2,2,3,1,1,12.2,1,,0,N,1,3,TC003/4/5 invent 50-char email limit; TC006 repeats TC002
+R4_v1_1,R4,v1,1,qwen2.5:3b,1,1,4,1,2,1,1,1,8.6,1,,0,N,0,0,"Has 0,1,10,11; no 2 or 9"
+R4_v1_2,R4,v1,2,qwen2.5:3b,1,1,5,3,2,0,0,0,10.6,1,,0,N,0,0,"Has 0,1,10,11 as Positive/Negative; no 2 or 9"
+R4_v1_3,R4,v1,3,qwen2.5:3b,1,0,0,0,0,0,0,0,8.7,1,"test_cases[4] has invalid category 'Negative - Quantity Below 1' (allowed: Positive, Negative, Boundary). | test_cases[5] has invalid category 'Negative - Quantity Above 10' (allowed: Positive, Negative, Boundary).",0,,,,Schema invalid; manual review not applicable
+R4_v1_4,R4,v1,4,qwen2.5:3b,1,1,5,1,2,2,1,1,11.0,1,,0,N,0,0,"Has 0,1,10,11; no 2 or 9"
+R4_v1_5,R4,v1,5,qwen2.5:3b,1,1,4,1,2,1,1,1,7.9,1,,0,N,0,0,"Has 0,1,10,11; no 2 or 9"
+R4_v2_1,R4,v2,1,qwen2.5:3b,1,1,6,1,2,3,1,1,12.1,1,,0,N,1,0,"Has 0,1,9,10,11; no 2; TC004 repeats TC001"
+R4_v2_2,R4,v2,2,qwen2.5:3b,1,1,6,2,2,2,1,1,10.2,1,,0,N,1,0,No 2 or 9; TC005 repeats TC003
+R4_v2_3,R4,v2,3,qwen2.5:3b,1,1,6,1,2,3,1,1,10.0,1,,0,N,1,0,"Has 0,1,9,10,11; no 2; TC004 repeats TC001"
+R4_v2_4,R4,v2,4,qwen2.5:3b,1,1,7,2,2,3,1,1,13.8,1,,0,N,2,0,"No 2 or 9; TC005 repeats TC003, TC007 repeats TC002"
+R4_v2_5,R4,v2,5,qwen2.5:3b,1,1,6,1,2,3,1,1,11.0,1,,0,N,0,0,"TC006 'exactly at the boundary (9 or 11)' expects success, but 11 must be rejected; no 2"
+R5_v1_1,R5,v1,1,qwen2.5:3b,1,1,5,1,3,1,1,1,10.5,1,,0,n-a,0,4,Invents 2MB limit and JPEG/PNG only (TC001/3/4/5)
+R5_v1_2,R5,v1,2,qwen2.5:3b,1,1,3,1,1,1,1,1,7.3,1,,0,n-a,0,1,TC003 invents a file-size limit
+R5_v1_3,R5,v1,3,qwen2.5:3b,1,1,3,1,1,1,1,1,7.7,1,,0,n-a,0,1,TC003 invents a file-size limit
+R5_v1_4,R5,v1,4,qwen2.5:3b,1,1,4,1,1,2,1,1,8.9,1,,0,n-a,0,2,TC003/TC004 invent a file-size limit
+R5_v1_5,R5,v1,5,qwen2.5:3b,1,1,3,1,1,1,1,1,8.2,1,,0,n-a,1,0,TC003 repeats TC001; size/resolution covered by listed assumption
+R5_v2_1,R5,v2,1,qwen2.5:3b,1,1,6,1,3,2,1,1,10.8,1,,0,n-a,0,5,Invents system size limit (TC001-4) and file-name limit (TC006)
+R5_v2_2,R5,v2,2,qwen2.5:3b,1,1,6,1,3,2,1,1,11.2,1,,0,n-a,1,6,"Assumption says no restrictions, then tests 2MB limit and JPG-only; TC005 repeats TC002"
+R5_v2_3,R5,v2,3,qwen2.5:3b,1,1,6,1,2,3,1,1,12.0,1,,0,n-a,2,4,"Assumption says no limits, then invents 5MB; TC006 repeats TC003, TC005 repeats TC001"
+R5_v2_4,R5,v2,4,qwen2.5:3b,1,1,6,2,2,2,1,1,10.7,1,,0,n-a,2,0,"2MB/1KB limits declared in assumptions (not counted); TC004/TC005 are mid-range valid sizes, same class as TC001/TC003"
+R5_v2_5,R5,v2,5,qwen2.5:3b,1,1,7,1,3,3,1,1,13.6,1,,0,n-a,1,5,"Invents 2MB limit (TC003,5,6,7) and PNG rejection (TC004); TC007 repeats TC003"

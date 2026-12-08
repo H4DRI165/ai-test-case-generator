@@ -1,0 +1,59 @@
+{
+  "assumptions": ["Users can upload images with a maximum size of 2MB and a minimum size of 1KB."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "Upload a profile picture with a size of 1KB.",
+      "preconditions": "User is logged in and has a profile that requires a profile picture.",
+      "steps": ["User uploads a profile picture with a size of 1KB.", "Verify the profile picture appears on the user's profile page."],
+      "expected_result": "The profile picture is successfully uploaded and visible on the user's profile page.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "Attempt to upload a profile picture that is smaller than 1KB.",
+      "preconditions": "User is logged in and has a profile that requires a profile picture.",
+      "steps": ["User attempts to upload a profile picture that is smaller than 1KB.", "Attempt to upload a picture with a size of 100 bytes."],
+      "expected_result": "The upload fails and an error message is displayed, indicating the required minimum size of the profile picture is 1KB.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Positive",
+      "scenario": "Upload a profile picture with a size of 2MB.",
+      "preconditions": "User is logged in and has a profile that requires a profile picture.",
+      "steps": ["User uploads a profile picture with a size of 2MB.", "Verify the profile picture appears on the user's profile page."],
+      "expected_result": "The profile picture is successfully uploaded and visible on the user's profile page.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Boundary",
+      "scenario": "Attempt to upload a profile picture with a size of 1.5MB.",
+      "preconditions": "User is logged in and has a profile that requires a profile picture.",
+      "steps": ["User attempts to upload a profile picture with a size of 1.5MB.", "Attempt to upload a picture with a size of 1.5MB."],
+      "expected_result": "The upload is successful and the profile picture appears on the user's profile page.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Boundary",
+      "scenario": "Attempt to upload a profile picture with a size of 0.5MB.",
+      "preconditions": "User is logged in and has a profile that requires a profile picture.",
+      "steps": ["User attempts to upload a profile picture with a size of 0.5MB.", "Attempt to upload a picture with a size of 0.5MB."],
+      "expected_result": "The upload is successful and the profile picture appears on the user's profile page.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC006",
+      "category": "Negative",
+      "scenario": "Attempt to upload a profile picture that is larger than 2MB.",
+      "preconditions": "User is logged in and has a profile that requires a profile picture.",
+      "steps": ["User attempts to upload a profile picture that is larger than 2MB.", "Attempt to upload a picture with a size of 2.5MB."],
+      "expected_result": "The upload fails and an error message is displayed, indicating the maximum size for a profile picture is 2MB.",
+      "priority": "High"
+    }
+  ]
+}

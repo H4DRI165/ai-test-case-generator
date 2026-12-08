@@ -1,0 +1,11 @@
+﻿requirement,prompt,runs,valid_json,schema_valid,all_3_categories,boundary_present,call_failed,avg_time_s
+R1,v1,5,5,5,3,3,0,7.9
+R1,v2,5,5,5,5,5,0,7.9
+R2,v1,5,5,3,1,1,0,13.9
+R2,v2,5,5,4,4,4,0,11.6
+R3,v1,5,5,4,3,3,0,10.2
+R3,v2,5,5,5,5,5,0,11.8
+R4,v1,5,5,4,3,3,0,9.4
+R4,v2,5,5,5,5,5,0,11.4
+R5,v1,5,5,5,5,5,0,8.5
+R5,v2,5,5,5,5,5,0,11.7

@@ -1,0 +1,73 @@
+{
+  "assumptions": ["No additional assumptions"],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Negative",
+      "scenario": "Test adding a product with a quantity of 0",
+      "preconditions": "A shopper is on the product details page and has a valid shopping cart.",
+      "steps": [
+        "The shopper clicks the 'Add to Cart' button and enters 0 as the quantity",
+        "The system should display an error message indicating that the quantity must be at least 1."
+      ],
+      "expected_result": "The system displays an error message stating 'Invalid quantity. Quantity must be at least 1.'",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "Test adding a product with a quantity of 11",
+      "preconditions": "A shopper is on the product details page and has a valid shopping cart.",
+      "steps": [
+        "The shopper clicks the 'Add to Cart' button and enters 11 as the quantity",
+        "The system should display an error message indicating that the quantity must be up to 10."
+      ],
+      "expected_result": "The system displays an error message stating 'Invalid quantity. Quantity must be up to 10.'",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Positive",
+      "scenario": "Test adding a product with a quantity of 1",
+      "preconditions": "A shopper is on the product details page and has a valid shopping cart.",
+      "steps": [
+        "The shopper clicks the 'Add to Cart' button and enters 1 as the quantity"
+      ],
+      "expected_result": "The product is added to the cart successfully.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Positive",
+      "scenario": "Test adding a product with a quantity of 5",
+      "preconditions": "A shopper is on the product details page and has a valid shopping cart.",
+      "steps": [
+        "The shopper clicks the 'Add to Cart' button and enters 5 as the quantity"
+      ],
+      "expected_result": "The product is added to the cart successfully.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Boundary",
+      "scenario": "Test adding a product with a quantity of 1",
+      "preconditions": "A shopper is on the product details page and has a valid shopping cart.",
+      "steps": [
+        "The shopper clicks the 'Add to Cart' button and enters 1 as the quantity"
+      ],
+      "expected_result": "The product is added to the cart successfully.",
+      "priority": "Low"
+    },
+    {
+      "test_case_id": "TC006",
+      "category": "Boundary",
+      "scenario": "Test adding a product with a quantity of 10",
+      "preconditions": "A shopper is on the product details page and has a valid shopping cart.",
+      "steps": [
+        "The shopper clicks the 'Add to Cart' button and enters 10 as the quantity"
+      ],
+      "expected_result": "The product is added to the cart successfully.",
+      "priority": "Low"
+    }
+  ]
+}

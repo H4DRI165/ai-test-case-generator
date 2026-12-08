@@ -1,0 +1,77 @@
+{
+  "assumptions": ["No additional assumptions provided based on the given requirement."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User enters valid email and receives a password reset link within 30 minutes.",
+      "preconditions": "User has registered with valid email and registered successfully.",
+      "steps": [
+        "User enters valid email address in the 'Email' field.",
+        "User clicks the 'Send Reset Link' button."
+      ],
+      "expected_result": "User receives a password reset email with a valid link within 30 minutes.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User enters invalid email and receives an error message.",
+      "preconditions": "User has registered with valid email and registered successfully.",
+      "steps": [
+        "User enters a non-existent email address in the 'Email' field.",
+        "User clicks the 'Send Reset Link' button."
+      ],
+      "expected_result": "User receives an error message indicating the email is not registered.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Boundary",
+      "scenario": "User enters a valid email and receives a password reset link at the exact expiration time of 30 minutes.",
+      "preconditions": "User has registered with valid email and registered successfully.",
+      "steps": [
+        "User enters valid email address in the 'Email' field.",
+        "User clicks the 'Send Reset Link' button."
+      ],
+      "expected_result": "User receives a password reset email with a link that is exactly 30 minutes old.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Negative",
+      "scenario": "User enters a valid email and receives no password reset link within the 30-minute window.",
+      "preconditions": "User has registered with valid email and registered successfully.",
+      "steps": [
+        "User enters valid email address in the 'Email' field.",
+        "User clicks the 'Send Reset Link' button."
+      ],
+      "expected_result": "User receives no password reset link because the system did not send one within the 30-minute window.",
+      "priority": "Low"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Positive",
+      "scenario": "User enters a valid email and receives a password reset link at the beginning of the 30-minute window.",
+      "preconditions": "User has registered with valid email and registered successfully.",
+      "steps": [
+        "User enters valid email address in the 'Email' field.",
+        "User clicks the 'Send Reset Link' button."
+      ],
+      "expected_result": "User receives a password reset email with a link that is exactly 1 minute old.",
+      "priority": "Low"
+    },
+    {
+      "test_case_id": "TC006",
+      "category": "Negative",
+      "scenario": "User enters a valid email and receives a password reset link that is 31 minutes old.",
+      "preconditions": "User has registered with valid email and registered successfully.",
+      "steps": [
+        "User enters valid email address in the 'Email' field.",
+        "User clicks the 'Send Reset Link' button."
+      ],
+      "expected_result": "User receives an error message indicating the link is no longer valid.",
+      "priority": "Low"
+    }
+  ]
+}

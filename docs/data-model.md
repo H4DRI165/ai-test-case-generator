@@ -65,7 +65,7 @@ The application checks that:
 4. `category` is one of the three allowed values.
 5. `priority` is one of the three allowed values.
 6. `steps` is a non-empty list.
-7. `test_case_id` values are unique.
+7. `test_case_id` is a non-empty string, and values are unique.
 
 Beyond the rules above, the code also checks that `assumptions` is a list of strings, and that `scenario`, `preconditions`, and `expected_result` are strings.
 

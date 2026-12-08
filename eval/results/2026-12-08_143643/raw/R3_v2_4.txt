@@ -1,0 +1,76 @@
+{
+  "assumptions": ["User has a registered email address.", "User's email has not been used to request a password reset within the last 30 minutes."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User requests a password reset using a valid email.",
+      "preconditions": "User is logged out and on the login page.",
+      "steps": [
+        "Enter the user's registered email and click the 'Forgot password?' link.",
+        "Open the email sent by the system and click the password reset link.",
+        "On the reset page, enter a new password of 9 characters and click 'Reset password'."
+      ],
+      "expected_result": "The user's password is successfully reset, and they are redirected to the login page.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User tries to request a password reset with an invalid email.",
+      "preconditions": "User is logged out and on the login page.",
+      "steps": [
+        "Enter a non-existent email address and click the 'Forgot password?' link."
+      ],
+      "expected_result": "The system displays an error message indicating the email is invalid and the user may need to enter a valid email.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Boundary",
+      "scenario": "User requests a password reset using the minimum allowed email length.",
+      "preconditions": "User is logged out and on the login page.",
+      "steps": [
+        "Enter the minimum allowed email length (8 characters) and click the 'Forgot password?' link."
+      ],
+      "expected_result": "The system processes the request as a valid email and sends the password reset email.",
+      "priority": "Low"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Boundary",
+      "scenario": "User requests a password reset using an email length just below the limit.",
+      "preconditions": "User is logged out and on the login page.",
+      "steps": [
+        "Enter the maximum allowed email length - 1 character (7 characters) and click the 'Forgot password?' link."
+      ],
+      "expected_result": "The system processes the request as a valid email and sends the password reset email.",
+      "priority": "Low"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Boundary",
+      "scenario": "User requests a password reset using the maximum allowed email length.",
+      "preconditions": "User is logged out and on the login page.",
+      "steps": [
+        "Enter the maximum allowed email length (30 characters) and click the 'Forgot password?' link."
+      ],
+      "expected_result": "The system processes the request as a valid email and sends the password reset email.",
+      "priority": "Low"
+    },
+    {
+      "test_case_id": "TC006",
+      "category": "Negative",
+      "scenario": "User tries to use an already used email to request a password reset.",
+      "preconditions": "User is logged out and on the login page.",
+      "steps": [
+        "Enter the user's registered email and click the 'Forgot password?' link.",
+        "Open the email sent by the system and click the password reset link.",
+        "On the reset page, enter a new password of 9 characters and click 'Reset password'.",
+        "Attempt to reset the password using the same email and new password."
+      ],
+      "expected_result": "The system displays an error message indicating the email has already been used to request a password reset.",
+      "priority": "Medium"
+    }
+  ]
+}

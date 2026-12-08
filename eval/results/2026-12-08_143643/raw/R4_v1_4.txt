@@ -1,0 +1,75 @@
+{
+  "assumptions": ["The shopper is authenticated and has a valid session."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "Add a product with a valid quantity to the cart.",
+      "preconditions": "The shopper is authenticated and has a valid session.",
+      "steps": [
+        "1. Navigate to the product details page.",
+        "2. Click the 'Add to Cart' button.",
+        "3. Enter a valid quantity (e.g., '3') in the quantity input field.",
+        "4. Click the 'Add to Cart' button again to confirm the quantity."
+      ],
+      "expected_result": "The product is added to the cart with the specified quantity, and no error message is displayed.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "Add a product with a quantity below 1.",
+      "preconditions": "The shopper is authenticated and has a valid session.",
+      "steps": [
+        "1. Navigate to the product details page.",
+        "2. Click the 'Add to Cart' button.",
+        "3. Enter a quantity less than 1 (e.g., '0') in the quantity input field.",
+        "4. Click the 'Add to Cart' button again to confirm the quantity."
+      ],
+      "expected_result": "An error message is displayed, indicating that the quantity must be at least 1.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Negative",
+      "scenario": "Add a product with a quantity above 10.",
+      "preconditions": "The shopper is authenticated and has a valid session.",
+      "steps": [
+        "1. Navigate to the product details page.",
+        "2. Click the 'Add to Cart' button.",
+        "3. Enter a quantity greater than 10 (e.g., '11') in the quantity input field.",
+        "4. Click the 'Add to Cart' button again to confirm the quantity."
+      ],
+      "expected_result": "An error message is displayed, indicating that the quantity must be at most 10.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Boundary",
+      "scenario": "Add a product with the minimum valid quantity (1).",
+      "preconditions": "The shopper is authenticated and has a valid session.",
+      "steps": [
+        "1. Navigate to the product details page.",
+        "2. Click the 'Add to Cart' button.",
+        "3. Enter the minimum valid quantity (1) in the quantity input field.",
+        "4. Click the 'Add to Cart' button again to confirm the quantity."
+      ],
+      "expected_result": "The product is added to the cart with the minimum valid quantity (1), and no error message is displayed.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Boundary",
+      "scenario": "Add a product with the maximum valid quantity (10).",
+      "preconditions": "The shopper is authenticated and has a valid session.",
+      "steps": [
+        "1. Navigate to the product details page.",
+        "2. Click the 'Add to Cart' button.",
+        "3. Enter the maximum valid quantity (10) in the quantity input field.",
+        "4. Click the 'Add to Cart' button again to confirm the quantity."
+      ],
+      "expected_result": "The product is added to the cart with the maximum valid quantity (10), and no error message is displayed.",
+      "priority": "Medium"
+    }
+  ]
+}

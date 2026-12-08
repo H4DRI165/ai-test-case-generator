@@ -1,0 +1,101 @@
+{
+  "assumptions": ["No additional assumptions"],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "Register with valid username, email, and password.",
+      "preconditions": "User is on the registration page with all required fields filled in with valid data.",
+      "steps": [
+        "Enter a username of 19 characters in the username field.",
+        "Enter a valid email address in the email field.",
+        "Enter a password of 9 characters in the password field.",
+        "Click the 'Register' button."
+      ],
+      "expected_result": "User is registered successfully.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "Attempt to register with invalid email and valid username/password.",
+      "preconditions": "User is on the registration page with all required fields filled in with valid data except for the email field.",
+      "steps": [
+        "Enter a username of 19 characters in the username field.",
+        "Enter an invalid email address in the email field.",
+        "Enter a password of 9 characters in the password field.",
+        "Click the 'Register' button."
+      ],
+      "expected_result": "Registration fails, and an error message is displayed indicating the email is invalid.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Negative",
+      "scenario": "Attempt to register with valid username/invalid email/valid password.",
+      "preconditions": "User is on the registration page with all required fields filled in with valid data except for the email field.",
+      "steps": [
+        "Enter a username of 19 characters in the username field.",
+        "Enter an invalid email address in the email field.",
+        "Enter a password of 9 characters in the password field.",
+        "Click the 'Register' button."
+      ],
+      "expected_result": "Registration fails, and an error message is displayed indicating the email is invalid.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Boundary",
+      "scenario": "Register with the minimum length of username and password.",
+      "preconditions": "User is on the registration page with all required fields filled in with valid data except for the username and password fields.",
+      "steps": [
+        "Enter a username of 3 characters in the username field.",
+        "Enter a password of 8 characters in the password field.",
+        "Click the 'Register' button."
+      ],
+      "expected_result": "User is registered successfully.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Boundary",
+      "scenario": "Register with the maximum length of username and password.",
+      "preconditions": "User is on the registration page with all required fields filled in with valid data except for the username and password fields.",
+      "steps": [
+        "Enter a username of 20 characters in the username field.",
+        "Enter a password of 20 characters in the password field.",
+        "Click the 'Register' button."
+      ],
+      "expected_result": "User is registered successfully.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC006",
+      "category": "Negative",
+      "scenario": "Attempt to register with username/invalid email/valid password.",
+      "preconditions": "User is on the registration page with all required fields filled in with valid data except for the email field and password fields.",
+      "steps": [
+        "Enter a username of 3 characters in the username field.",
+        "Enter an invalid email address in the email field.",
+        "Enter a password of 8 characters in the password field.",
+        "Click the 'Register' button."
+      ],
+      "expected_result": "Registration fails, and an error message is displayed indicating the email is invalid.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC007",
+      "category": "Negative",
+      "scenario": "Attempt to register with invalid username/valid email/valid password.",
+      "preconditions": "User is on the registration page with all required fields filled in with valid data except for the username field and password fields.",
+      "steps": [
+        "Enter a username of 21 characters in the username field.",
+        "Enter a valid email address in the email field.",
+        "Enter a password of 8 characters in the password field.",
+        "Click the 'Register' button."
+      ],
+      "expected_result": "Registration fails, and an error message is displayed indicating the username is invalid.",
+      "priority": "High"
+    }
+  ]
+}

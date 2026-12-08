@@ -1,0 +1,70 @@
+{
+  "assumptions": ["The quantity input is a positive integer."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "Add a product with quantity 1 to the cart",
+      "preconditions": "Product is available in the store and in stock.",
+      "steps": [
+        "Navigate to the product page.",
+        "Select the quantity 1.",
+        "Click on the add to cart button."
+      ],
+      "expected_result": "The product is added to the cart successfully.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Positive",
+      "scenario": "Add a product with quantity 5 to the cart",
+      "preconditions": "Product is available in the store and in stock.",
+      "steps": [
+        "Navigate to the product page.",
+        "Select the quantity 5.",
+        "Click on the add to cart button."
+      ],
+      "expected_result": "The product is added to the cart successfully.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Positive",
+      "scenario": "Add a product with quantity 10 to the cart",
+      "preconditions": "Product is available in the store and in stock.",
+      "steps": [
+        "Navigate to the product page.",
+        "Select the quantity 10.",
+        "Click on the add to cart button."
+      ],
+      "expected_result": "The product is added to the cart successfully.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Negative - Quantity Below 1",
+      "scenario": "Add a product with quantity 0 to the cart",
+      "preconditions": "Product is available in the store and in stock.",
+      "steps": [
+        "Navigate to the product page.",
+        "Select the quantity 0.",
+        "Click on the add to cart button."
+      ],
+      "expected_result": "An error message is displayed stating 'Quantity must be a positive integer.'",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Negative - Quantity Above 10",
+      "scenario": "Add a product with quantity 11 to the cart",
+      "preconditions": "Product is available in the store and in stock.",
+      "steps": [
+        "Navigate to the product page.",
+        "Select the quantity 11.",
+        "Click on the add to cart button."
+      ],
+      "expected_result": "An error message is displayed stating 'Quantity must be between 1 and 10.'",
+      "priority": "High"
+    }
+  ]
+}

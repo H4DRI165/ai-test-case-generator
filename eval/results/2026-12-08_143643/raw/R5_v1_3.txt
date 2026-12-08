@@ -1,0 +1,50 @@
+{
+  "assumptions": ["Users can navigate to the profile settings page.", "The system has a profile settings form with a file input for uploading a profile picture."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User successfully uploads a valid image file",
+      "preconditions": "User is logged in and navigates to the profile settings page.",
+      "steps": [
+        "User opens the profile settings page.",
+        "User selects the file input field for uploading a profile picture.",
+        "User chooses a valid image file (e.g., jpg, png) from their device.",
+        "User clicks the submit button.",
+        "User verifies that the profile picture is updated on the profile settings page."
+      ],
+      "expected_result": "The profile picture is successfully updated and displayed on the profile settings page.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User attempts to upload an invalid image file",
+      "preconditions": "User is logged in and navigates to the profile settings page.",
+      "steps": [
+        "User opens the profile settings page.",
+        "User selects the file input field for uploading a profile picture.",
+        "User chooses a file that does not match any valid image format (e.g., .txt file).",
+        "User clicks the submit button.",
+        "User verifies that a validation error message is displayed indicating the file type is invalid."
+      ],
+      "expected_result": "A validation error message is displayed indicating the file type is invalid.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Boundary",
+      "scenario": "User attempts to upload a file larger than the allowed size limit",
+      "preconditions": "User is logged in and navigates to the profile settings page.",
+      "steps": [
+        "User opens the profile settings page.",
+        "User selects the file input field for uploading a profile picture.",
+        "User chooses a file that exceeds the allowed maximum size limit (e.g., a 50MB image file).",
+        "User clicks the submit button.",
+        "User verifies that a file size limit error message is displayed."
+      ],
+      "expected_result": "A file size limit error message is displayed indicating the file exceeds the allowed maximum size limit.",
+      "priority": "Medium"
+    }
+  ]
+}

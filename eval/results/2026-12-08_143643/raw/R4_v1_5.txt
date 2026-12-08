@@ -1,0 +1,55 @@
+{
+  "assumptions": ["The quantity input is validated by the server and does not allow other values than numbers"],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "Add a product to the cart with a quantity of 1",
+      "preconditions": "The product is available for purchase and the shopper is logged in",
+      "steps": [
+        "Visit the product page",
+        "Add the product to the cart with a quantity of 1",
+        "Verify that the product is added to the cart successfully",
+        "Verify that the quantity in the cart is 1"
+      ],
+      "expected_result": "The product is added to the cart with a quantity of 1 successfully",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "Attempt to add a product to the cart with a quantity of 0",
+      "preconditions": "The product is available for purchase and the shopper is logged in",
+      "steps": [
+        "Visit the product page",
+        "Add the product to the cart with a quantity of 0"
+      ],
+      "expected_result": "The system should display an error message indicating that the quantity must be between 1 and 10",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Negative",
+      "scenario": "Attempt to add a product to the cart with a quantity of 11",
+      "preconditions": "The product is available for purchase and the shopper is logged in",
+      "steps": [
+        "Visit the product page",
+        "Add the product to the cart with a quantity of 11"
+      ],
+      "expected_result": "The system should display an error message indicating that the quantity must be between 1 and 10",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Boundary",
+      "scenario": "Add a product to the cart with a quantity of 10",
+      "preconditions": "The product is available for purchase and the shopper is logged in",
+      "steps": [
+        "Visit the product page",
+        "Add the product to the cart with a quantity of 10"
+      ],
+      "expected_result": "The product is added to the cart with a quantity of 10 successfully",
+      "priority": "High"
+    }
+  ]
+}

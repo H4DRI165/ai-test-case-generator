@@ -10,7 +10,7 @@ This document measures how well the generator works and what each phase actually
 4. Review the generated test cases manually and note issues.
 5. Record the environment and versions with every table so results can be reproduced.
 
-A planned script, `eval/run_eval.py`, will automate runs and save results as CSV under `eval/results/`. Until then, record results by hand.
+`eval/run_eval.py` automates the runs and saves results under `eval/results/<timestamp>/`: `results.csv` (one row per run, manual columns blank), `summary.csv`, `meta.json` (model, Ollama version, prompt texts) and `raw/` (the raw model replies). Each run is one model call with no retry, so Valid JSON and Schema valid measure first-attempt reliability. Manual columns are filled in by hand.
 
 **Environment:** `[CPU model]`, 32 GB DDR5-5600 RAM, NVIDIA GeForce RTX 4060 Laptop GPU (8 GB VRAM), Windows `[10/11]`, Ollama `[version]`, prompt version `[vX]`
 

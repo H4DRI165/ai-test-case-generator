@@ -1,0 +1,47 @@
+{
+  "assumptions": ["Passwords are case-sensitive"],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User logs in with valid email and password that meets the minimum length requirement",
+      "preconditions": "System is in a state where users can log in",
+      "steps": [
+        "1. Open the login page",
+        "2. Enter a valid email in the email field",
+        "3. Enter a password that meets the minimum length requirement (e.g., 'password123') in the password field",
+        "4. Click the login button"
+      ],
+      "expected_result": "The user is logged in and redirected to the dashboard",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User attempts to log in with a password that is too short",
+      "preconditions": "User is on the login page",
+      "steps": [
+        "1. Open the login page",
+        "2. Enter a valid email in the email field",
+        "3. Enter a password that is less than 8 characters (e.g., 'pass') in the password field",
+        "4. Click the login button"
+      ],
+      "expected_result": "An error message is displayed indicating the password is too short",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Negative",
+      "scenario": "User attempts to log in with an invalid email and valid password",
+      "preconditions": "User is on the login page",
+      "steps": [
+        "1. Open the login page",
+        "2. Enter an invalid email in the email field (e.g., 'invalidemail')",
+        "3. Enter a valid password in the password field (e.g., 'password123')",
+        "4. Click the login button"
+      ],
+      "expected_result": "An error message is displayed indicating the email is invalid",
+      "priority": "High"
+    }
+  ]
+}

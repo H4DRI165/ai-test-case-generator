@@ -1,0 +1,97 @@
+{
+  "assumptions": ["The user's email is valid and exists in the system."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User enters valid email to request a password reset.",
+      "preconditions": "User has a registered email on the system.",
+      "steps": [
+        "User navigates to the forgot password page.",
+        "User enters valid email (e.g., user@example.com) and clicks 'Send Reset Link'.",
+        "Email is sent to the user's registered email with a valid reset link.",
+        "User clicks the reset link to proceed."
+      ],
+      "expected_result": "User is redirected to the password reset page with a valid, active reset link.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User tries to request a password reset with an invalid email.",
+      "preconditions": "User has a registered email on the system.",
+      "steps": [
+        "User navigates to the forgot password page.",
+        "User enters an invalid email (e.g., invalid@example.com) and clicks 'Send Reset Link'.",
+        "No email is sent and the user is informed of the invalid email."
+      ],
+      "expected_result": "User is informed of the invalid email and the forgot password page does not proceed.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Boundary",
+      "scenario": "User tries to request a password reset with an email at the maximum limit of characters.",
+      "preconditions": "User has a registered email on the system.",
+      "steps": [
+        "User navigates to the forgot password page.",
+        "User enters email (e.g., user@exa.mp_le.com) with 68 characters and clicks 'Send Reset Link'.",
+        "Email is sent to the user's registered email with a valid reset link."
+      ],
+      "expected_result": "User receives an email with a valid, active reset link.",
+      "priority": "Low"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Boundary",
+      "scenario": "User tries to request a password reset with an email at the minimum limit of characters.",
+      "preconditions": "User has a registered email on the system.",
+      "steps": [
+        "User navigates to the forgot password page.",
+        "User enters email (e.g., user@example.com) with 8 characters and clicks 'Send Reset Link'.",
+        "Email is sent to the user's registered email with a valid reset link."
+      ],
+      "expected_result": "User receives an email with a valid, active reset link.",
+      "priority": "Low"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Negative",
+      "scenario": "User tries to request a password reset with an email within the valid range but the system is temporarily unavailable.",
+      "preconditions": "User has a registered email on the system.",
+      "steps": [
+        "User navigates to the forgot password page.",
+        "User enters email (e.g., user@example.com) and clicks 'Send Reset Link'.",
+        "The system returns an error message indicating temporary unavailability."
+      ],
+      "expected_result": "User is informed of the system's temporary unavailability.",
+      "priority": "Low"
+    },
+    {
+      "test_case_id": "TC006",
+      "category": "Negative",
+      "scenario": "User tries to use the reset link after 30 minutes of expiration.",
+      "preconditions": "User has a valid reset link with 30 minutes validity.",
+      "steps": [
+        "User navigates to the password reset page using a valid reset link.",
+        "User enters a new password (e.g., password) and clicks 'Submit'.",
+        "The system rejects the new password as it is too short."
+      ],
+      "expected_result": "User is informed that the new password must be at least 8 characters.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC007",
+      "category": "Positive",
+      "scenario": "User successfully resets their password with a valid and minimum 8 character new password.",
+      "preconditions": "User has a valid reset link and a minimum 8 character new password.",
+      "steps": [
+        "User navigates to the password reset page using a valid reset link.",
+        "User enters a new password (e.g., strongpassword123) and clicks 'Submit'.",
+        "Password reset is successful and the user is redirected to the login page."
+      ],
+      "expected_result": "User is successfully logged in with their new password.",
+      "priority": "High"
+    }
+  ]
+}

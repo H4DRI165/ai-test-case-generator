@@ -1,0 +1,103 @@
+{
+  "assumptions": ["Assuming no other characters are used for simplicity in character counts."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "Register a user with valid credentials",
+      "preconditions": "User is on the registration page with valid input fields.",
+      "steps": [
+        "User enters a username of 19 characters in the username field.",
+        "User enters a valid email address in the email field.",
+        "User enters a password of 7 characters in the password field.",
+        "User clicks the 'Register' button."
+      ],
+      "expected_result": "User is registered successfully with the provided credentials.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "Attempt to register with an invalid email address",
+      "preconditions": "User is on the registration page with valid input fields.",
+      "steps": [
+        "User enters a username of 19 characters in the username field.",
+        "User enters an invalid email address in the email field.",
+        "User enters a password of 7 characters in the password field.",
+        "User clicks the 'Register' button."
+      ],
+      "expected_result": "Registration fails with an error message indicating an invalid email address.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Negative",
+      "scenario": "Attempt to register with a password shorter than 8 characters",
+      "preconditions": "User is on the registration page with valid input fields.",
+      "steps": [
+        "User enters a username of 19 characters in the username field.",
+        "User enters a valid email address in the email field.",
+        "User enters a password of 7 characters in the password field.",
+        "User clicks the 'Register' button."
+      ],
+      "expected_result": "Registration fails with an error message indicating the password is too short.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Negative",
+      "scenario": "Attempt to register without a password",
+      "preconditions": "User is on the registration page with valid input fields.",
+      "steps": [
+        "User enters a username of 19 characters in the username field.",
+        "User enters a valid email address in the email field.",
+        "User does not enter a password in the password field.",
+        "User clicks the 'Register' button."
+      ],
+      "expected_result": "Registration fails with an error message indicating the password field is missing.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Boundary",
+      "scenario": "Register with a valid username at the maximum length",
+      "preconditions": "User is on the registration page with valid input fields.",
+      "steps": [
+        "User enters a username of 20 characters in the username field.",
+        "User enters a valid email address in the email field.",
+        "User enters a password of 8 characters in the password field.",
+        "User clicks the 'Register' button."
+      ],
+      "expected_result": "User is registered successfully with the provided credentials.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC006",
+      "category": "Boundary",
+      "scenario": "Attempt to register with a username one character below the maximum length",
+      "preconditions": "User is on the registration page with valid input fields.",
+      "steps": [
+        "User enters a username of 19 characters in the username field.",
+        "User enters a valid email address in the email field.",
+        "User enters a password of 8 characters in the password field.",
+        "User clicks the 'Register' button."
+      ],
+      "expected_result": "User is registered successfully with the provided credentials.",
+      "priority": "Medium"
+    },
+    {
+      "test_case_id": "TC007",
+      "category": "Boundary",
+      "scenario": "Attempt to register with a username one character above the maximum length",
+      "preconditions": "User is on the registration page with valid input fields.",
+      "steps": [
+        "User enters a username of 21 characters in the username field.",
+        "User enters a valid email address in the email field.",
+        "User enters a password of 8 characters in the password field.",
+        "User clicks the 'Register' button."
+      ],
+      "expected_result": "Registration fails with an error message indicating the username exceeds the maximum length.",
+      "priority": "Low"
+    }
+  ]
+}

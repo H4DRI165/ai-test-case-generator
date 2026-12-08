@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-08T14:36:43",
+  "model": "qwen2.5:3b",
+  "ollama_version": "0.40.21",
+  "python": "3.14.5",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "runs_per_config": 5,
+  "prompts": [
+    "v1",
+    "v2"
+  ],
+  "requirements": {
+    "R1": "Users log in with email and password. Password must be at least 8 characters.",
+    "R2": "Users register with a username, email and password. Username must be 3 to 20 characters. Email must be a valid email address and not already registered. Password must be at least 8 characters. All three fields are required.",
+    "R3": "A user who forgot their password enters their registered email to request a reset link. The link is sent by email, is valid for 30 minutes, and can be used only once. On the reset page the user enters a new password of at least 8 characters.",
+    "R4": "A shopper can add a product to the cart with a quantity from 1 to 10. Quantities below 1 or above 10 are rejected with an error message.",
+    "R5": "The system should let users upload a profile picture."
+  },
+  "prompt_texts": {
+    "v1": "You are a senior QA engineer. Generate software test cases from the requirement provided by the user.\n\nRules:\n- Cover Positive, Negative, and Boundary scenarios where the requirement supports them.\n- Base test cases only on the stated requirement. Do not invent features.\n- If the requirement is ambiguous or incomplete, list your assumptions in the \"assumptions\" field.\n- Use \"High\", \"Medium\", or \"Low\" for priority.\n- Each test case must be specific and executable by a manual tester.\n- Return ONLY valid JSON. Do not include explanations or markdown.\n\nUse exactly this structure:\n{\n  \"assumptions\": [\"string\"],\n  \"test_cases\": [\n    {\n      \"test_case_id\": \"TC001\",\n      \"category\": \"Positive | Negative | Boundary\",\n      \"scenario\": \"string\",\n      \"preconditions\": \"string\",\n      \"steps\": [\"string\"],\n      \"expected_result\": \"string\",\n      \"priority\": \"High | Medium | Low\"\n    }\n  ]\n}",
+    "v2": "You are a senior QA engineer. Generate software test cases from the requirement provided by the user.\n\nCategories (choose by purpose, never by outcome):\n- Positive: valid input or normal usage. The action succeeds.\n- Negative: invalid input or a failure path. The system rejects it or shows an error.\n- Boundary: a value exactly at a limit, or one step either side of it. A Boundary case can succeed or fail.\n\nRules:\n- Generate between 6 and 10 test cases, covering all three categories.\n- First find every limit in the requirement. \"At least 8\" or \"minimum 8\" means the limit is 8. \"At most 20\" or \"up to 20\" means the limit is 20. For each limit, write three Boundary cases: one value just below the limit, one exactly at the limit, and one just above it. Example: for \"name must be at most 30 characters\", test 29, 30 and 31 characters.\n- If the requirement states no limit, write no Boundary cases.\n- Use only facts stated in the requirement. Do not invent rules, limits, fields or features. If only a minimum is stated, do not test a maximum.\n- If something needed is not stated, write your assumption in the \"assumptions\" field.\n- Every test case must check something different. No duplicates or rewordings of the same check.\n- Steps are plain sentences without numbers. Each test case must be specific enough for a manual tester to execute, with concrete example values.\n- Priority: High for core success and the most important failures, Medium for ordinary validation, Low for minor edge cases. Do not give every test case the same priority.\n- Return ONLY valid JSON. Do not include explanations or markdown.\n\nUse exactly this structure:\n{\n  \"assumptions\": [\"string\"],\n  \"test_cases\": [\n    {\n      \"test_case_id\": \"TC001\",\n      \"category\": \"Positive | Negative | Boundary\",\n      \"scenario\": \"string\",\n      \"preconditions\": \"string\",\n      \"steps\": [\"string\"],\n      \"expected_result\": \"string\",\n      \"priority\": \"High | Medium | Low\"\n    }\n  ]\n}"
+  },
+  "options": "Ollama defaults (no temperature set in app.py)",
+  "retry": "none: one model call per run",
+  "failed_calls": "recorded as failed runs; stop after 3 in a row"
+}

@@ -1,0 +1,82 @@
+{
+  "assumptions": ["User has a registered email and account. User does not have a pending password reset request."],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "category": "Positive",
+      "scenario": "User requests a password reset via email using their registered email.",
+      "preconditions": "User is logged out and their account is online. User has a registered email and account. User is not part of a pending password reset request.",
+      "steps": [
+        "User navigates to the login page.",
+        "User enters their registered email.",
+        "User clicks on the 'Forgot your password?' link.",
+        "User enters their registered email again and clicks 'Submit'.",
+        "User receives an email with a password reset link."
+      ],
+      "expected_result": "User receives an email with a password reset link, the link is valid for 30 minutes, and can be used only once. User's account status remains unchanged.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC002",
+      "category": "Negative",
+      "scenario": "User attempts to request a password reset with an invalid email address.",
+      "preconditions": "User is logged out and their account is online. User does not have a registered email and account.",
+      "steps": [
+        "User navigates to the login page.",
+        "User enters an invalid email address.",
+        "User clicks on the 'Forgot your password?' link.",
+        "User clicks 'Submit'."
+      ],
+      "expected_result": "User receives a message indicating that the email address entered is invalid and cannot be used for password reset.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC003",
+      "category": "Negative",
+      "scenario": "User attempts to use an expired password reset link.",
+      "preconditions": "User is logged out and their account is online. User has a registered email and account. User has requested a password reset via email.",
+      "steps": [
+        "User navigates to the login page.",
+        "User enters their registered email.",
+        "User clicks on the 'Forgot your password?' link.",
+        "User enters an expired password reset link and clicks 'Submit'.",
+        "User attempts to reset their password."
+      ],
+      "expected_result": "User receives a message indicating that the password reset link has expired and cannot be used.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC004",
+      "category": "Negative",
+      "scenario": "User attempts to use a reused password reset link.",
+      "preconditions": "User is logged out and their account is online. User has a registered email and account. User has requested a password reset via email.",
+      "steps": [
+        "User navigates to the login page.",
+        "User enters their registered email.",
+        "User clicks on the 'Forgot your password?' link.",
+        "User enters a reused password reset link and clicks 'Submit'.",
+        "User attempts to reset their password."
+      ],
+      "expected_result": "User receives a message indicating that the password reset link has already been used and cannot be used again.",
+      "priority": "High"
+    },
+    {
+      "test_case_id": "TC005",
+      "category": "Positive",
+      "scenario": "User resets their password successfully using the password reset link.",
+      "preconditions": "User is logged out and their account is online. User has a registered email and account. User has requested a password reset via email.",
+      "steps": [
+        "User navigates to the login page.",
+        "User enters their registered email.",
+        "User clicks on the 'Forgot your password?' link.",
+        "User enters a valid password reset link and clicks 'Submit'.",
+        "User is redirected to the password reset page.",
+        "User enters a new password of at least 8 characters.",
+        "User clicks 'Submit' to save the new password.",
+        "User is logged in with their new password."
+      ],
+      "expected_result": "User's password is successfully reset and they are logged in with their new password.",
+      "priority": "High"
+    }
+  ]
+}
