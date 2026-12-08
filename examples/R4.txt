@@ -1,0 +1,1 @@
+A shopper can add a product to the cart with a quantity from 1 to 10. Quantities below 1 or above 10 are rejected with an error message.

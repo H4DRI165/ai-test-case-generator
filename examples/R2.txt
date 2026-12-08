@@ -1,0 +1,1 @@
+Users register with a username, email and password. Username must be 3 to 20 characters. Email must be a valid email address and not already registered. Password must be at least 8 characters. All three fields are required.

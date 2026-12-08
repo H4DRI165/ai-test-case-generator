@@ -27,7 +27,7 @@ Note on hosted free tiers: limits and available models change over time. Record 
 | R5 | A deliberately vague requirement | Tests how assumptions are handled |
 | R6 | A longer spec document (several paragraphs) | Used from Phase 6 to test RAG grounding |
 
-Store the full text of each in `examples/`.
+The full text of R1-R5 is stored in `examples/` (`R1.txt` to `R5.txt`, one line each). The pilot's R1 wording may differ from `examples/R1.txt`, so the pilot is not directly comparable. R6 is added in Phase 6.
 
 ## Metrics
 

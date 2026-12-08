@@ -46,7 +46,7 @@ Goal: finish the CLI, get trustworthy baseline numbers, and fix the biggest cont
 - [ ] Export test cases to JSON file
 - [ ] Export test cases to CSV file
 - [ ] Unit tests (pytest) for `validate_requirement`, `clean_response`, `parse_response`, `validate_response`
-- [ ] Sample requirements R1-R5 stored in `examples/`
+- [x] Sample requirements R1-R5 stored in `examples/`
 - [ ] Baseline evaluation of prompt v1 on R1-R5 recorded in [evaluation.md](evaluation.md)
 - [ ] Prompt v2 (explicit boundary values, stricter no-invention rule) written, tested, and logged in [prompt-design.md](prompt-design.md)
 - [ ] Try Ollama's schema-constrained `format` parameter and record the effect
