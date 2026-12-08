@@ -94,6 +94,37 @@ Use exactly this structure:
 PROMPTS = {"v1": PROMPT_V1, "v2": PROMPT_V2}
 DEFAULT_PROMPT_VERSION = "v2"
 
+# JSON schema sent to Ollama's "format" field with --schema.
+# Built from the validator constants so the two cannot drift apart.
+RESPONSE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "assumptions": {"type": "array", "items": {"type": "string"}},
+        "test_cases": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "properties": {
+                    "test_case_id": {"type": "string"},
+                    "category": {"type": "string", "enum": list(ALLOWED_CATEGORIES)},
+                    "scenario": {"type": "string"},
+                    "preconditions": {"type": "string"},
+                    "steps": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {"type": "string"},
+                    },
+                    "expected_result": {"type": "string"},
+                    "priority": {"type": "string", "enum": list(ALLOWED_PRIORITIES)},
+                },
+                "required": list(REQUIRED_TEST_CASE_FIELDS),
+            },
+        },
+    },
+    "required": ["assumptions", "test_cases"],
+}
+
 
 def get_requirement() -> str:
     """Ask the user for a software requirement and return it."""
@@ -149,13 +180,20 @@ def _timeout_error() -> OllamaError:
     )
 
 
-def call_ollama(messages: List[Dict[str, str]]) -> str:
-    """Send chat messages to Ollama and return the model's raw text reply."""
-    payload = {
+def call_ollama(
+    messages: List[Dict[str, str]], response_format: Optional[dict] = None
+) -> str:
+    """Send chat messages to Ollama and return the model's raw text reply.
+
+    If response_format (a JSON schema) is given, Ollama constrains the output to it.
+    """
+    payload: Dict[str, Any] = {
         "model": MODEL,
         "messages": messages,
         "stream": False,
     }
+    if response_format is not None:
+        payload["format"] = response_format
 
     request = urllib.request.Request(
         OLLAMA_URL,
@@ -401,7 +439,9 @@ def export_csv(data: dict, path: str) -> None:
 
 
 def generate_test_cases(
-    requirement: str, prompt_version: str = DEFAULT_PROMPT_VERSION
+    requirement: str,
+    prompt_version: str = DEFAULT_PROMPT_VERSION,
+    use_schema: bool = False,
 ) -> Tuple[Optional[dict], List[str], str]:
     """Call the model, retrying with the validation errors if the reply is invalid.
 
@@ -428,7 +468,10 @@ def generate_test_cases(
                 },
             ]
 
-        raw = call_ollama(messages)
+        if use_schema:
+            raw = call_ollama(messages, response_format=RESPONSE_SCHEMA)
+        else:
+            raw = call_ollama(messages)
         data, errors = check_response(raw)
         if data is not None:
             return data, [], raw
@@ -441,6 +484,11 @@ def parse_args() -> argparse.Namespace:
         description="Generate QA test cases from a requirement."
     )
     parser.add_argument("--json", action="store_true", help="print raw JSON")
+    parser.add_argument(
+        "--schema",
+        action="store_true",
+        help="constrain model output with a JSON schema (Ollama format field)",
+    )
     parser.add_argument(
         "--export-json", metavar="FILE", help="save assumptions and test cases as JSON"
     )
@@ -463,9 +511,12 @@ def main() -> None:
         print(f"Error: {error}")
         sys.exit(1)
 
-    print(f"\nGenerating (prompt {args.prompt})...\n")
+    mode = ", schema-constrained" if args.schema else ""
+    print(f"\nGenerating (prompt {args.prompt}{mode})...\n")
     try:
-        data, errors, raw = generate_test_cases(requirement, args.prompt)
+        data, errors, raw = generate_test_cases(
+            requirement, args.prompt, use_schema=args.schema
+        )
     except OllamaError as exc:
         print(f"Error: {exc}")
         sys.exit(1)
