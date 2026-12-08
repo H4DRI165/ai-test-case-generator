@@ -51,9 +51,9 @@ Requirement:
 {requirement}
 ```
 
-## Current Prompt (v2: in code, not yet evaluated)
+## Current Prompt (v2: in code, baseline measured)
 
-`app.py` runs v2 by default; v1 stays available with `--prompt v1`. v2 has not been measured yet. Do not claim an effect until the Phase 3 baseline is logged below.
+`app.py` runs v2 by default; v1 stays available with `--prompt v1`. v2 was measured in the Phase 3 baseline; see the iteration log below.
 
 Changes from v1:
 
@@ -74,8 +74,8 @@ Record one row per change. This is the evidence of the prompt engineering work. 
 | Version | Problem observed | Change made | Result |
 |---|---|---|---|
 | v1 | Initial draft | n/a | 6 runs on the login requirement: 6/6 pure JSON and schema-valid, no fences. Boundary cases in only 2/6 runs. Invented or wrong content in 6/6 (e.g. "email is verified", password complexity rules, a 20-character maximum, a "password too long" error). Near-duplicate test cases in 3/6, with one run producing five variations of "invalid password". |
-| v2 | Boundary cases missing; invented rules; duplicates | Category definitions by purpose; 6-10 cases; limit / one-below / one-above rule; stricter no-invention rule with an assumptions escape hatch; distinct-cases rule; priority guidance | `[result after running on R1-R5]` |
-| v3 | `[problem observed after v2]` | `[change]` | `[result]` |
+| v2 | Boundary cases missing; invented rules; duplicates | Category definitions by purpose; 6-10 cases; limit / one-below / one-above rule; stricter no-invention rule with an assumptions escape hatch; distinct-cases rule; priority guidance | Phase 3 baseline, 5 runs x R1-R5, `qwen2.5:3b` (see evaluation.md). Schema valid 21/25 to 24/25; all 3 categories 15/25 to 24/25. Boundary correct 0/16 to 3/19 runs, so mostly unfixed: wrong or missing values, wrong expected results. Duplicates 5/101 to 22/146 cases. Invented cases 16/101 to 30/146, worst on R5 (8/18 to 20/31). |
+| v3 | v2 invents limits when none exist (R5 gets Boundary cases in 5/5 runs), pads to 6-10 cases and duplicates, and still misses exact boundary values | `[change]` | `[result]` |
 | v4 (Phase 6) | Invented content persists without source text | Add retrieved chunks and require `source_refs` | `[result: with vs without RAG]` |
 | v5 (Phase 7) | `[problem observed in single-prompt version]` | Separate generator and reviewer prompts | `[result: agent vs single prompt]` |
 
