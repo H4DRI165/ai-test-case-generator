@@ -42,7 +42,7 @@ Check items off only when they are done in the repository. This file should alwa
 ## Phase 3: MVP baseline
 Goal: finish the CLI, get trustworthy baseline numbers, and fix the biggest content problems with prompt v2.
 
-- [ ] Ollama error handling: server not running, model not downloaded, timeout
+- [x] Ollama error handling: server not running, model not downloaded, timeout
 - [ ] Export test cases to JSON file
 - [ ] Export test cases to CSV file
 - [ ] Unit tests (pytest) for `validate_requirement`, `clean_response`, `parse_response`, `validate_response`

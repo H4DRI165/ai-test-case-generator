@@ -160,9 +160,9 @@ Keeps the MVP dependency-free. This stops being the right choice in Phase 4, whe
 | Empty or too-short input | Reject with a clear message before calling the model | Done |
 | Response is not valid JSON | Strip fences and surrounding text; retry once with the errors; then fail and show the raw output | Done |
 | JSON valid but fields missing or wrong | Validate fields and report which are invalid | Done |
-| Ollama not running | Catch the connection error and tell the user to start Ollama | Planned (Phase 3) |
-| Model not downloaded | Report the missing model and show the `ollama pull` command | Planned (Phase 3) |
-| Request timeout | Fail with a timeout message | Planned (Phase 3) |
+| Ollama not running | Catch the connection error and tell the user to start Ollama | Done |
+| Model not downloaded | Report the missing model and show the `ollama pull` command | Done |
+| Request timeout | Fail with a timeout message | Done |
 | Hosted API rate limit (429) | Exponential backoff, then a clear error; optional fallback to a local model | Planned (Phase 4) |
 | Invalid provider configuration or key | Fail fast at startup with a clear message | Planned (Phase 4) |
 | Retrieval returns nothing useful | Generate without grounding and flag it in the run | Planned (Phase 6) |
