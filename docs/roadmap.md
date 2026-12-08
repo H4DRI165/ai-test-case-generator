@@ -43,8 +43,8 @@ Check items off only when they are done in the repository. This file should alwa
 Goal: finish the CLI, get trustworthy baseline numbers, and fix the biggest content problems with prompt v2.
 
 - [x] Ollama error handling: server not running, model not downloaded, timeout
-- [ ] Export test cases to JSON file
-- [ ] Export test cases to CSV file
+- [x] Export test cases to JSON file
+- [x] Export test cases to CSV file
 - [x] Unit tests (pytest) for `validate_requirement`, `clean_response`, `parse_response`, `validate_response`
 - [x] Sample requirements R1-R5 stored in `examples/`
 - [ ] Baseline evaluation of prompt v1 on R1-R5 recorded in [evaluation.md](evaluation.md)

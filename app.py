@@ -1,10 +1,12 @@
 import argparse
+import csv
 import json
 import re
 import socket
 import sys
 import urllib.error
 import urllib.request
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
@@ -351,6 +353,53 @@ def format_test_cases(data: dict) -> str:
     return "\n".join(lines)
 
 
+CSV_COLUMNS = (
+    "test_case_id",
+    "category",
+    "scenario",
+    "preconditions",
+    "steps",
+    "expected_result",
+    "priority",
+)
+
+
+def _csv_safe(value: str) -> str:
+    """Neutralise spreadsheet formulas: model output is untrusted text."""
+    if value and value[0] in ("=", "+", "-", "@", "\t", "\r"):
+        return "'" + value
+    return value
+
+
+def _steps_text(steps: List[str]) -> str:
+    """Join steps into one numbered, multi-line cell."""
+    cleaned = [re.sub(r"^\s*\d+[.)]\s*", "", step) for step in steps]
+    return "\n".join(f"{number}. {text}" for number, text in enumerate(cleaned, 1))
+
+
+def export_json(data: dict, path: str) -> None:
+    """Write validated data (assumptions + test cases) to a JSON file."""
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("w", encoding="utf-8") as file:
+        json.dump(data, file, indent=2, ensure_ascii=False)
+        file.write("\n")
+
+
+def export_csv(data: dict, path: str) -> None:
+    """Write the test cases to a CSV file, one row per test case."""
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    # utf-8-sig adds a BOM so Excel on Windows detects UTF-8.
+    with target.open("w", newline="", encoding="utf-8-sig") as file:
+        writer = csv.DictWriter(file, fieldnames=CSV_COLUMNS)
+        writer.writeheader()
+        for case in data["test_cases"]:
+            row = {name: case[name] for name in CSV_COLUMNS}
+            row["steps"] = _steps_text(case["steps"])
+            writer.writerow({k: _csv_safe(str(v)) for k, v in row.items()})
+
+
 def generate_test_cases(
     requirement: str, prompt_version: str = DEFAULT_PROMPT_VERSION
 ) -> Tuple[Optional[dict], List[str], str]:
@@ -393,6 +442,10 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--json", action="store_true", help="print raw JSON")
     parser.add_argument(
+        "--export-json", metavar="FILE", help="save assumptions and test cases as JSON"
+    )
+    parser.add_argument("--export-csv", metavar="FILE", help="save test cases as CSV")
+    parser.add_argument(
         "--prompt",
         choices=sorted(PROMPTS),
         default=DEFAULT_PROMPT_VERSION,
@@ -432,6 +485,17 @@ def main() -> None:
 
     for message in find_warnings(data):
         print(f"\nWarning: {message}")
+
+    try:
+        if args.export_json:
+            export_json(data, args.export_json)
+            print(f"Saved JSON: {args.export_json}", file=sys.stderr)
+        if args.export_csv:
+            export_csv(data, args.export_csv)
+            print(f"Saved CSV: {args.export_csv}", file=sys.stderr)
+    except OSError as exc:
+        print(f"Error: could not write export file: {exc}", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
